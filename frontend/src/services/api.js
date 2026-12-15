@@ -1,9 +1,9 @@
 import axios from 'axios';
 
-// Membuat instance axios dengan base URL ke backend Node.js kita
+// Membuat instance axios menggunakan Environment Variable dari file .env
 const api = axios.create({
-    // Tambahkan /v1 di belakangnya
-    baseURL: 'http://localhost:5000/api/v1', 
+    // Vite akan otomatis membaca variabel yang diawali VITE_
+    baseURL: `${import.meta.env.VITE_API_URL}/api/v1`, 
 });
 
 // Interceptor: Otomatis menyisipkan Token JWT ke setiap request (kalau user sudah login)

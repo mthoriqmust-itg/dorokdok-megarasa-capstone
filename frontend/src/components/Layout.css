@@ -24,9 +24,10 @@
 
 .sidebar-bg { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
 .sb-orb { position: absolute; border-radius: 50%; filter: blur(50px); will-change: transform; }
-.sb-orb-1 { width: 240px; height: 240px; background: #7c3aed; opacity: 0.38; top: -80px; left: -90px; animation: sbDrift1 18s ease-in-out infinite alternate; }
-.sb-orb-2 { width: 220px; height: 220px; background: #2563eb; opacity: 0.26; top: 42%; right: -120px; animation: sbDrift2 24s ease-in-out infinite alternate; }
-.sb-orb-3 { width: 260px; height: 260px; background: #c026d3; opacity: 0.22; bottom: -120px; left: -70px; animation: sbDrift3 21s ease-in-out infinite alternate; }
+/* Orb Sidebar diubah ke kuning/oren */
+.sb-orb-1 { width: 240px; height: 240px; background: #f59e0b; opacity: 0.38; top: -80px; left: -90px; animation: sbDrift1 18s ease-in-out infinite alternate; }
+.sb-orb-2 { width: 220px; height: 220px; background: #ea580c; opacity: 0.26; top: 42%; right: -120px; animation: sbDrift2 24s ease-in-out infinite alternate; }
+.sb-orb-3 { width: 260px; height: 260px; background: #fbbf24; opacity: 0.22; bottom: -120px; left: -70px; animation: sbDrift3 21s ease-in-out infinite alternate; }
 .sb-grid {
     position: absolute; inset: 0;
     background-image: radial-gradient(rgba(255, 255, 255, 0.10) 1px, transparent 1px);
@@ -51,7 +52,7 @@
     width: 50px; height: 50px; border-radius: 10px; object-fit: contain;
 }
 .brand-text h2 { margin: 0; padding: 0; border: 0; font-size: 18px; font-weight: 700; line-height: 1.1; color: #fff; }
-.brand-text h2 span { color: #a78bfa; }
+.brand-text h2 span { color: #fcd34d; } /* Diubah ke kuning terang */
 .brand-text small { display: block; margin-top: 3px; font-size: 11px; color: rgba(255, 255, 255, 0.5); }
 
 .mobile-close-btn { display: none; background: transparent; border: none; color: #fff; cursor: pointer; margin-left: auto; }
@@ -69,14 +70,15 @@
 .sidebar nav a svg { flex-shrink: 0; opacity: 0.85; transition: color 0.25s ease, opacity 0.25s ease; }
 .sidebar nav a:hover { background: rgba(255, 255, 255, 0.07); color: #fff; }
 .sidebar nav a.active {
-    background: linear-gradient(90deg, rgba(139, 92, 246, 0.30), rgba(139, 92, 246, 0.08));
+    /* Diubah ke Oranye */
+    background: linear-gradient(90deg, rgba(245, 158, 11, 0.30), rgba(245, 158, 11, 0.08));
     color: #fff;
-    box-shadow: inset 0 0 0 1px rgba(167, 139, 250, 0.18);
+    box-shadow: inset 0 0 0 1px rgba(252, 211, 77, 0.18);
 }
-.sidebar nav a.active svg { color: #c4b5fd; opacity: 1; }
+.sidebar nav a.active svg { color: #fde68a; opacity: 1; } /* Diubah */
 .sidebar nav a.active::before {
     content: ''; position: absolute; left: -12px; top: 9px; bottom: 9px; width: 3px;
-    border-radius: 0 4px 4px 0; background: #a78bfa; box-shadow: 0 0 12px #a78bfa;
+    border-radius: 0 4px 4px 0; background: #f59e0b; box-shadow: 0 0 12px #f59e0b; /* Diubah */
 }
 
 /* --- logout --- */
@@ -126,7 +128,7 @@
     border: 1px solid var(--border-color);
     transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
 }
-.theme-toggle:hover { color: var(--primary); border-color: var(--primary); }
+.theme-toggle:hover { color: rgba(245, 158, 11, 1.12); border-color:  #f59e0b; }
 
 .profile-chip {
     display: flex; align-items: center; gap: 12px;
@@ -137,7 +139,7 @@
 .profile-info { display: flex; flex-direction: column; align-items: flex-end; line-height: 1.2; }
 .profile-name { font-size: 13px; font-weight: 600; color: var(--text-main); }
 .profile-info .badge {
-    background: rgba(139, 92, 246, 0.12); color: var(--primary);
+    background: rgba(245, 158, 11, 0.12);  color:rgba(245, 158, 11, 1.12); /* Diubah */
     padding: 2px 9px; border-radius: 20px; font-size: 10px; font-weight: 600;
     text-transform: uppercase; letter-spacing: 0.4px; margin-top: 3px;
 }
@@ -145,8 +147,9 @@
 .avatar {
     position: relative; width: 40px; height: 40px; border-radius: 50%; flex-shrink: 0;
     display: grid; place-items: center;
-    background: linear-gradient(135deg, #8b5cf6, #3b82f6);
-    box-shadow: 0 0 0 2px var(--bg-card), 0 0 0 4px rgba(139, 92, 246, 0.45);
+    /* Diubah ke Gradien Oranye */
+    background: linear-gradient(135deg, #f59e0b, #ea580c);
+    box-shadow: 0 0 0 2px var(--bg-card), 0 0 0 4px rgba(245, 158, 11, 0.45);
     color: #fff; font-size: 14px; font-weight: 700;
 }
 .avatar img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block; }
@@ -184,7 +187,6 @@
     .topbar { padding: 10px 16px; }
     .content-area { padding: 16px; }
     
-    /* Perkecil font mobile */
     .topbar-title h3 { font-size: 15px; }
     .topbar-title p { font-size: 11px; }
     .profile-name { font-size: 12px; }

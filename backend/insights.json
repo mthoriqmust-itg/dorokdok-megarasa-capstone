@@ -1,38 +1,32 @@
 {
   "meta": {
-    "dibuat_pada": "2026-11-23 10:40:22",
-    "acuan_tanggal": "2026-11-23",
-    "data_terakhir": "2026-11-23",
+    "dibuat_pada": "2026-12-11 12:55:49",
+    "acuan_tanggal": "2026-12-11",
+    "data_terakhir": "2026-12-11",
     "sumber": "transactions.csv",
-    "catatan_tanggal": "Tanggal acuan = hari ini (2026-11-23). 26 transaksi bertanggal masa depan dibuang saat preprocessing."
+    "catatan_tanggal": "Tanggal acuan = hari ini (2026-12-11). 10 transaksi bertanggal masa depan dibuang saat preprocessing."
   },
-  "laba_bersih": 33970000,
-  "margin_persen": 50.3,
-  "rata_rata_transaksi": 662401,
+  "laba_bersih": 34805000,
+  "margin_persen": 49.0,
+  "rata_rata_transaksi": 657453,
   "top_channel": "reseller/toko oleh-oleh",
   "top_payment": "Tunai",
   "bulan_tersibuk": "November",
-  "hari_tersibuk": "Sabtu",
+  "hari_tersibuk": "Jumat",
   "top_expense_cat": "Gaji Karyawan",
-  "top_expense_amount": 12600000,
+  "top_expense_amount": 13500000,
   "top_user": "Budi Santoso",
-  "top_user_count": 44,
-  "total_transaksi_valid": 201,
-  "total_pemasukan": 67565000,
-  "total_pengeluaran": 33595000,
+  "top_user_count": 46,
+  "total_transaksi_valid": 216,
+  "total_pemasukan": 71005000,
+  "total_pengeluaran": 36200000,
   "data_mendalam": {
     "bulan_ini": {
-      "pendapatan": 9130000,
-      "pengeluaran": 3305000,
-      "laba_bersih": 5825000
+      "pendapatan": 390000,
+      "pengeluaran": 1965000,
+      "laba_bersih": -1575000
     },
     "tren_3_bulan_terakhir": [
-      {
-        "bulan": "2026-09",
-        "pendapatan": 3885000,
-        "pengeluaran": 3500000,
-        "laba": 385000
-      },
       {
         "bulan": "2026-10",
         "pendapatan": 4675000,
@@ -41,19 +35,25 @@
       },
       {
         "bulan": "2026-11",
-        "pendapatan": 9130000,
-        "pengeluaran": 3305000,
-        "laba": 5825000
+        "pendapatan": 12180000,
+        "pengeluaran": 3945000,
+        "laba": 8235000
+      },
+      {
+        "bulan": "2026-12",
+        "pendapatan": 390000,
+        "pengeluaran": 1965000,
+        "laba": -1575000
       }
     ],
     "top_5_kategori_pemasukan": [
       {
         "kategori": "Pesanan Grosir",
-        "total": 48050000
+        "total": 50150000
       },
       {
         "kategori": "Penjualan Dorokdok",
-        "total": 16425000
+        "total": 17610000
       },
       {
         "kategori": "Modal Tambahan",
@@ -61,21 +61,25 @@
       },
       {
         "kategori": "Penjualan Bumbu",
-        "total": 1090000
+        "total": 1195000
+      },
+      {
+        "kategori": "Pendapatan Lain",
+        "total": 50000
       }
     ],
     "top_5_kategori_pengeluaran": [
       {
         "kategori": "Gaji Karyawan",
-        "total": 12600000
+        "total": 13500000
       },
       {
         "kategori": "Bahan Baku",
-        "total": 12170000
+        "total": 12875000
       },
       {
         "kategori": "Listrik dan Air",
-        "total": 4225000
+        "total": 4580000
       },
       {
         "kategori": "Gas dan Bahan Bakar Produksi",
@@ -83,25 +87,25 @@
       },
       {
         "kategori": "Kemasan",
-        "total": 1130000
+        "total": 1390000
       }
     ],
     "rincian_semua_channel": [
       {
         "channel": "reseller/toko oleh-oleh",
-        "total": 48050000
+        "total": 50150000
       },
       {
         "channel": "toko",
-        "total": 12305000
+        "total": 13205000
       },
       {
         "channel": "WhatsApp",
-        "total": 3240000
+        "total": 3630000
       },
       {
         "channel": "Tidak Diketahui",
-        "total": 2000000
+        "total": 2050000
       },
       {
         "channel": "media sosial",
@@ -111,11 +115,11 @@
     "rincian_metode_bayar": [
       {
         "metode": "Tunai",
-        "total": 37555000
+        "total": 40605000
       },
       {
         "metode": "QRIS",
-        "total": 30010000
+        "total": 30400000
       }
     ]
   },
@@ -221,11 +225,20 @@
     },
     {
       "bulan": "2026-11",
-      "pendapatan": 9130000,
-      "pengeluaran": 3305000,
-      "laba": 5825000,
-      "margin_persen": 63.8,
-      "pertumbuhan_pendapatan_persen": 95.3,
+      "pendapatan": 12180000,
+      "pengeluaran": 3945000,
+      "laba": 8235000,
+      "margin_persen": 67.6,
+      "pertumbuhan_pendapatan_persen": 160.5,
+      "parsial": false
+    },
+    {
+      "bulan": "2026-12",
+      "pendapatan": 390000,
+      "pengeluaran": 1965000,
+      "laba": -1575000,
+      "margin_persen": -403.8,
+      "pertumbuhan_pendapatan_persen": -96.8,
       "parsial": true
     }
   ],
@@ -233,101 +246,94 @@
     "status": "sukses",
     "mode": "bulan",
     "periode_ini": {
-      "label": "November 2026 (tgl 1-23)",
-      "dari": "2026-11-01",
-      "sampai": "2026-11-23",
-      "pemasukan": 9130000,
-      "pengeluaran": 3305000,
-      "laba": 5825000,
-      "margin_persen": 63.8,
-      "jumlah_transaksi": 27
+      "label": "Desember 2026 (tgl 1-11)",
+      "dari": "2026-12-01",
+      "sampai": "2026-12-11",
+      "pemasukan": 390000,
+      "pengeluaran": 1965000,
+      "laba": -1575000,
+      "margin_persen": -403.8,
+      "jumlah_transaksi": 6
     },
     "periode_sebelumnya": {
-      "label": "Oktober 2026 (tgl 1-23, rentang sama)",
-      "dari": "2026-10-01",
-      "sampai": "2026-10-23",
-      "pemasukan": 2965000,
-      "pengeluaran": 2725000,
-      "laba": 240000,
-      "margin_persen": 8.1,
+      "label": "November 2026 (tgl 1-11, rentang sama)",
+      "dari": "2026-11-01",
+      "sampai": "2026-11-11",
+      "pemasukan": 2765000,
+      "pengeluaran": 1990000,
+      "laba": 775000,
+      "margin_persen": 28.0,
       "jumlah_transaksi": 15
     },
     "perubahan_persen": {
-      "pemasukan": 207.9,
-      "pengeluaran": 21.3,
-      "laba": 2327.1
+      "pemasukan": -85.9,
+      "pengeluaran": -1.3,
+      "laba": -303.2
     },
     "penggerak_pemasukan": [
       {
         "kategori": "Pesanan Grosir",
-        "sekarang": 5300000,
-        "sebelumnya": 1455000,
-        "selisih": 3845000,
-        "perubahan_persen": 264.3
-      },
-      {
-        "kategori": "Modal Tambahan",
-        "sekarang": 2000000,
-        "sebelumnya": 0,
-        "selisih": 2000000,
-        "perubahan_persen": null
-      },
-      {
-        "kategori": "Penjualan Bumbu",
-        "sekarang": 165000,
-        "sebelumnya": 0,
-        "selisih": 165000,
-        "perubahan_persen": null
+        "sekarang": 0,
+        "sebelumnya": 1700000,
+        "selisih": -1700000,
+        "perubahan_persen": -100.0
       },
       {
         "kategori": "Penjualan Dorokdok",
-        "sekarang": 1665000,
-        "sebelumnya": 1510000,
-        "selisih": 155000,
-        "perubahan_persen": 10.3
+        "sekarang": 390000,
+        "sebelumnya": 900000,
+        "selisih": -510000,
+        "perubahan_persen": -56.7
+      },
+      {
+        "kategori": "Penjualan Bumbu",
+        "sekarang": 0,
+        "sebelumnya": 165000,
+        "selisih": -165000,
+        "perubahan_persen": -100.0
       }
     ],
     "penggerak_pengeluaran": [
       {
         "kategori": "Bahan Baku",
-        "sekarang": 1650000,
-        "sebelumnya": 730000,
-        "selisih": 920000,
-        "perubahan_persen": 126.0
+        "sekarang": 705000,
+        "sebelumnya": 1170000,
+        "selisih": -465000,
+        "perubahan_persen": -39.7
       },
       {
         "kategori": "Gaji Karyawan",
         "sekarang": 600000,
-        "sebelumnya": 1200000,
-        "selisih": -600000,
-        "perubahan_persen": -50.0
+        "sebelumnya": 300000,
+        "selisih": 300000,
+        "perubahan_persen": 100.0
       },
       {
-        "kategori": "Peralatan dan Perawatan",
-        "sekarang": 175000,
-        "sebelumnya": 0,
-        "selisih": 175000,
-        "perubahan_persen": null
+        "kategori": "Transportasi",
+        "sekarang": 140000,
+        "sebelumnya": 60000,
+        "selisih": 80000,
+        "perubahan_persen": 133.3
+      },
+      {
+        "kategori": "Kemasan",
+        "sekarang": 165000,
+        "sebelumnya": 110000,
+        "selisih": 55000,
+        "perubahan_persen": 50.0
       },
       {
         "kategori": "Listrik dan Air",
-        "sekarang": 470000,
-        "sebelumnya": 375000,
-        "selisih": 95000,
-        "perubahan_persen": 25.3
-      },
-      {
-        "kategori": "Promosi dan Iklan",
-        "sekarang": 100000,
-        "sebelumnya": 130000,
-        "selisih": -30000,
-        "perubahan_persen": -23.1
+        "sekarang": 355000,
+        "sebelumnya": 350000,
+        "selisih": 5000,
+        "perubahan_persen": 1.4
       }
     ],
     "penjelasan_laba": [
-      "Pesanan Grosir (pemasukan) menambah laba sebesar Rp 3.845.000",
-      "Modal Tambahan (pemasukan) menambah laba sebesar Rp 2.000.000",
-      "Bahan Baku (pengeluaran) menekan laba sebesar Rp 920.000"
+      "Pesanan Grosir (pemasukan) menekan laba sebesar Rp 1.700.000",
+      "Penjualan Dorokdok (pemasukan) menekan laba sebesar Rp 510.000",
+      "Bahan Baku (pengeluaran) menambah laba sebesar Rp 465.000"
     ],
     "catatan": null
   },
@@ -335,271 +341,257 @@
     "status": "sukses",
     "mode": "minggu",
     "periode_ini": {
-      "label": "7 hari terakhir (17 Nov - 23 Nov)",
-      "dari": "2026-11-17",
-      "sampai": "2026-11-23",
-      "pemasukan": 3830000,
-      "pengeluaran": 875000,
-      "laba": 2955000,
-      "margin_persen": 77.2,
-      "jumlah_transaksi": 7
+      "label": "7 hari terakhir (05 Dec - 11 Dec)",
+      "dari": "2026-12-05",
+      "sampai": "2026-12-11",
+      "pemasukan": 0,
+      "pengeluaran": 660000,
+      "laba": -660000,
+      "margin_persen": 0.0,
+      "jumlah_transaksi": 3
     },
     "periode_sebelumnya": {
-      "label": "7 hari sebelumnya (10 Nov - 16 Nov)",
-      "dari": "2026-11-10",
-      "sampai": "2026-11-16",
-      "pemasukan": 2625000,
-      "pengeluaran": 1190000,
-      "laba": 1435000,
-      "margin_persen": 54.7,
+      "label": "7 hari sebelumnya (28 Nov - 04 Dec)",
+      "dari": "2026-11-28",
+      "sampai": "2026-12-04",
+      "pemasukan": 815000,
+      "pengeluaran": 1550000,
+      "laba": -735000,
+      "margin_persen": -90.2,
       "jumlah_transaksi": 7
     },
     "perubahan_persen": {
-      "pemasukan": 45.9,
-      "pengeluaran": -26.5,
-      "laba": 105.9
+      "pemasukan": -100.0,
+      "pengeluaran": -57.4,
+      "laba": 10.2
     },
     "penggerak_pemasukan": [
       {
-        "kategori": "Modal Tambahan",
-        "sekarang": 2000000,
-        "sebelumnya": 0,
-        "selisih": 2000000,
-        "perubahan_persen": null
-      },
-      {
-        "kategori": "Pesanan Grosir",
-        "sekarang": 1500000,
-        "sebelumnya": 2100000,
-        "selisih": -600000,
-        "perubahan_persen": -28.6
-      },
-      {
         "kategori": "Penjualan Dorokdok",
-        "sekarang": 330000,
-        "sebelumnya": 435000,
-        "selisih": -105000,
-        "perubahan_persen": -24.1
+        "sekarang": 0,
+        "sebelumnya": 765000,
+        "selisih": -765000,
+        "perubahan_persen": -100.0
       },
       {
-        "kategori": "Penjualan Bumbu",
+        "kategori": "Pendapatan Lain",
         "sekarang": 0,
-        "sebelumnya": 90000,
-        "selisih": -90000,
+        "sebelumnya": 50000,
+        "selisih": -50000,
         "perubahan_persen": -100.0
       }
     ],
     "penggerak_pengeluaran": [
       {
-        "kategori": "Gaji Karyawan",
+        "kategori": "Bahan Baku",
         "sekarang": 0,
-        "sebelumnya": 300000,
-        "selisih": -300000,
+        "sebelumnya": 705000,
+        "selisih": -705000,
         "perubahan_persen": -100.0
       },
       {
-        "kategori": "Bahan Baku",
-        "sekarang": 480000,
-        "sebelumnya": 750000,
-        "selisih": -270000,
-        "perubahan_persen": -36.0
-      },
-      {
-        "kategori": "Peralatan dan Perawatan",
-        "sekarang": 175000,
-        "sebelumnya": 0,
-        "selisih": 175000,
-        "perubahan_persen": null
-      },
-      {
-        "kategori": "Gas dan Bahan Bakar Produksi",
+        "kategori": "Gaji Karyawan",
         "sekarang": 0,
-        "sebelumnya": 140000,
-        "selisih": -140000,
+        "sebelumnya": 600000,
+        "selisih": -600000,
         "perubahan_persen": -100.0
       },
       {
         "kategori": "Listrik dan Air",
-        "sekarang": 120000,
+        "sekarang": 355000,
         "sebelumnya": 0,
-        "selisih": 120000,
+        "selisih": 355000,
         "perubahan_persen": null
+      },
+      {
+        "kategori": "Kemasan",
+        "sekarang": 165000,
+        "sebelumnya": 0,
+        "selisih": 165000,
+        "perubahan_persen": null
+      },
+      {
+        "kategori": "Transportasi",
+        "sekarang": 140000,
+        "sebelumnya": 200000,
+        "selisih": -60000,
+        "perubahan_persen": -30.0
       }
     ],
     "penjelasan_laba": [
-      "Modal Tambahan (pemasukan) menambah laba sebesar Rp 2.000.000",
-      "Pesanan Grosir (pemasukan) menekan laba sebesar Rp 600.000",
-      "Gaji Karyawan (pengeluaran) menambah laba sebesar Rp 300.000"
+      "Penjualan Dorokdok (pemasukan) menekan laba sebesar Rp 765.000",
+      "Bahan Baku (pengeluaran) menambah laba sebesar Rp 705.000",
+      "Gaji Karyawan (pengeluaran) menambah laba sebesar Rp 600.000"
     ],
     "catatan": null
   },
   "prediksi_14_hari": {
     "status": "sukses",
     "horizon_hari": 14,
-    "data_terakhir": "2026-11-23",
+    "data_terakhir": "2026-12-11",
     "hari_data_dipakai": 90,
     "total_prediksi": {
-      "pemasukan": 5858605,
-      "pengeluaran": 1617400,
-      "laba": 4241204
+      "pemasukan": 4878029,
+      "pengeluaran": 1879364,
+      "laba": 2998664
     },
     "rata_rata_harian": {
-      "pemasukan": 418471,
-      "pengeluaran": 115528
+      "pemasukan": 348430,
+      "pengeluaran": 134240
     },
     "rentang_80persen_pemasukan_harian": [
       0,
-      956751
+      942624
     ],
-    "hari_terbaik": "Sabtu",
+    "hari_terbaik": "Jumat",
     "hari_terlemah": "Rabu",
     "proyeksi_akhir_bulan": {
-      "bulan": "November 2026",
-      "sisa_hari": 7,
-      "pemasukan": 11949039,
-      "pengeluaran": 4103028,
-      "laba": 7846011
+      "bulan": "Desember 2026",
+      "sisa_hari": 20,
+      "pemasukan": 7214968,
+      "pengeluaran": 4617685,
+      "laba": 2597282
     },
     "akurasi_backtest": {
-      "error_total_14_hari_persen": 49.8,
-      "wape_harian_persen": 106.5
+      "error_total_14_hari_persen": 848.8,
+      "wape_harian_persen": 852.0
     },
     "harian": [
       {
-        "tanggal": "2026-11-24",
-        "hari": "Selasa",
-        "pemasukan": 120089,
-        "pengeluaran": 28979,
-        "laba": 91110
-      },
-      {
-        "tanggal": "2026-11-25",
-        "hari": "Rabu",
-        "pemasukan": 76970,
-        "pengeluaran": 278153,
-        "laba": -201182
-      },
-      {
-        "tanggal": "2026-11-26",
-        "hari": "Kamis",
-        "pemasukan": 570160,
-        "pengeluaran": 22089,
-        "laba": 548071
-      },
-      {
-        "tanggal": "2026-11-27",
-        "hari": "Jumat",
-        "pemasukan": 715054,
-        "pengeluaran": 159937,
-        "laba": 555117
-      },
-      {
-        "tanggal": "2026-11-28",
+        "tanggal": "2026-12-12",
         "hari": "Sabtu",
-        "pemasukan": 751693,
-        "pengeluaran": 82301,
-        "laba": 669392
+        "pemasukan": 567271,
+        "pengeluaran": 102196,
+        "laba": 465075
       },
       {
-        "tanggal": "2026-11-29",
+        "tanggal": "2026-12-13",
         "hari": "Minggu",
-        "pemasukan": 279931,
-        "pengeluaran": 148950,
-        "laba": 130980
+        "pemasukan": 182030,
+        "pengeluaran": 188786,
+        "laba": -6755
       },
       {
-        "tanggal": "2026-11-30",
+        "tanggal": "2026-12-14",
         "hari": "Senin",
-        "pemasukan": 305138,
-        "pengeluaran": 77617,
-        "laba": 227521
+        "pemasukan": 268690,
+        "pengeluaran": 85049,
+        "laba": 183641
       },
       {
-        "tanggal": "2026-12-01",
+        "tanggal": "2026-12-15",
         "hari": "Selasa",
-        "pemasukan": 129853,
-        "pengeluaran": 29763,
-        "laba": 100090
+        "pemasukan": 75827,
+        "pengeluaran": 30080,
+        "laba": 45747
       },
       {
-        "tanggal": "2026-12-02",
+        "tanggal": "2026-12-16",
         "hari": "Rabu",
-        "pemasukan": 83156,
-        "pengeluaran": 285647,
-        "laba": -202491
+        "pemasukan": 66800,
+        "pengeluaran": 309344,
+        "laba": -242543
       },
       {
-        "tanggal": "2026-12-03",
+        "tanggal": "2026-12-17",
         "hari": "Kamis",
-        "pemasukan": 615462,
-        "pengeluaran": 22682,
-        "laba": 592779
+        "pemasukan": 579221,
+        "pengeluaran": 27096,
+        "laba": 552124
       },
       {
-        "tanggal": "2026-12-04",
+        "tanggal": "2026-12-18",
         "hari": "Jumat",
-        "pemasukan": 771231,
-        "pengeluaran": 164214,
-        "laba": 607017
+        "pemasukan": 629240,
+        "pengeluaran": 187515,
+        "laba": 441724
       },
       {
-        "tanggal": "2026-12-05",
+        "tanggal": "2026-12-19",
         "hari": "Sabtu",
-        "pemasukan": 810093,
-        "pengeluaran": 84493,
-        "laba": 725599
+        "pemasukan": 601714,
+        "pengeluaran": 104328,
+        "laba": 497385
       },
       {
-        "tanggal": "2026-12-06",
+        "tanggal": "2026-12-20",
         "hari": "Minggu",
-        "pemasukan": 301440,
-        "pengeluaran": 152902,
-        "laba": 148537
+        "pemasukan": 192987,
+        "pengeluaran": 192714,
+        "laba": 273
       },
       {
-        "tanggal": "2026-12-07",
+        "tanggal": "2026-12-21",
         "hari": "Senin",
-        "pemasukan": 328329,
-        "pengeluaran": 79668,
-        "laba": 248660
+        "pemasukan": 284726,
+        "pengeluaran": 86813,
+        "laba": 197912
+      },
+      {
+        "tanggal": "2026-12-22",
+        "hari": "Selasa",
+        "pemasukan": 80315,
+        "pengeluaran": 30702,
+        "laba": 49612
+      },
+      {
+        "tanggal": "2026-12-23",
+        "hari": "Rabu",
+        "pemasukan": 70720,
+        "pengeluaran": 315723,
+        "laba": -245003
+      },
+      {
+        "tanggal": "2026-12-24",
+        "hari": "Kamis",
+        "pemasukan": 612926,
+        "pengeluaran": 27653,
+        "laba": 585273
+      },
+      {
+        "tanggal": "2026-12-25",
+        "hari": "Jumat",
+        "pemasukan": 665554,
+        "pengeluaran": 191359,
+        "laba": 474195
       }
     ],
     "catatan": "Model sederhana (tren linear + pola hari dalam minggu). Gunakan sebagai gambaran, bukan kepastian."
   },
   "skor_kesehatan": {
     "status": "sukses",
-    "skor": 71.3,
+    "skor": 68.6,
     "grade": "B",
     "komponen": [
       {
         "aspek": "Profitabilitas",
         "skor": 30.0,
         "maks": 30,
-        "keterangan": "Margin 90 hari terakhir 46.6% (target >= 25%)"
+        "keterangan": "Margin 90 hari terakhir 46.9% (target >= 25%)"
       },
       {
         "aspek": "Pertumbuhan",
         "skor": 20.0,
         "maks": 20,
-        "keterangan": "Pemasukan 30 hari terakhir +114.2% vs 30 hari sebelumnya"
+        "keterangan": "Pemasukan 30 hari terakhir +108.6% vs 30 hari sebelumnya"
       },
       {
         "aspek": "Stabilitas",
-        "skor": 1.4,
+        "skor": 2.8,
         "maks": 20,
-        "keterangan": "Fluktuasi pemasukan mingguan (CV) 0.93 (makin kecil makin stabil)"
+        "keterangan": "Fluktuasi pemasukan mingguan (CV) 0.86 (makin kecil makin stabil)"
       },
       {
         "aspek": "Diversifikasi",
-        "skor": 7.8,
+        "skor": 7.3,
         "maks": 15,
-        "keterangan": "Kategori terbesar = 59% dari pemasukan (ideal < 40%)"
+        "keterangan": "Kategori terbesar = 61% dari pemasukan (ideal < 40%)"
       },
       {
         "aspek": "Aktivitas penjualan",
-        "skor": 12.1,
+        "skor": 8.6,
         "maks": 15,
-        "keterangan": "Ada penjualan di 57% hari dalam 30 hari terakhir (target >= 70%)"
+        "keterangan": "Ada penjualan di 40% hari dalam 30 hari terakhir (target >= 70%)"
       }
     ],
     "aspek_terlemah": "Stabilitas",
@@ -607,14 +599,14 @@
   },
   "break_even": {
     "status": "sukses",
-    "bulan_dipakai": 10,
-    "biaya_tetap_per_bulan": 1575500,
-    "biaya_variabel_rasio_persen": 25.1,
-    "margin_kontribusi_persen": 74.9,
-    "omzet_impas_per_bulan": 2103390,
-    "omzet_impas_per_hari": 70113,
-    "rata_rata_omzet_per_bulan": 5791500,
-    "rasio_omzet_vs_impas": 2.75,
+    "bulan_dipakai": 11,
+    "biaya_tetap_per_bulan": 1556818,
+    "biaya_variabel_rasio_persen": 24.4,
+    "margin_kontribusi_persen": 75.6,
+    "omzet_impas_per_bulan": 2059548,
+    "omzet_impas_per_hari": 68651,
+    "rata_rata_omzet_per_bulan": 6372272,
+    "rasio_omzet_vs_impas": 3.09,
     "status_impas": "di atas titik impas",
     "kategori_biaya_tetap": [
       "Gaji Karyawan",
@@ -631,27 +623,36 @@
         "tipe": "pengeluaran",
         "kategori": "Listrik dan Air",
         "nominal": 120000,
-        "user": "Fajar Gustiana",
-        "skor_anomali": 9.64,
-        "alasan": "Rp 120.000 jauh di bawah kewajaran Listrik dan Air (median Rp 370.000)"
+        "user": "Fajar Gustiani",
+        "skor_anomali": 11.02,
+        "alasan": "Rp 120.000 jauh di bawah kewajaran Listrik dan Air (median Rp 365.000)"
+      },
+      {
+        "tanggal": "2026-11-29",
+        "tipe": "pengeluaran",
+        "kategori": "Transportasi",
+        "nominal": 200000,
+        "user": "Fajar Gustiani",
+        "skor_anomali": 9.11,
+        "alasan": "Rp 200.000 jauh di atas kewajaran Transportasi (median Rp 65.000)"
+      },
+      {
+        "tanggal": "2026-12-11",
+        "tipe": "pengeluaran",
+        "kategori": "Transportasi",
+        "nominal": 140000,
+        "user": "Budi Santoso",
+        "skor_anomali": 5.06,
+        "alasan": "Rp 140.000 jauh di atas kewajaran Transportasi (median Rp 65.000)"
       },
       {
         "tanggal": "2026-03-11",
         "tipe": "pemasukan",
         "kategori": "Pesanan Grosir",
         "nominal": 3870000,
-        "user": "Fajar Gustiana",
-        "skor_anomali": 3.8,
-        "alasan": "Rp 3.870.000 jauh di atas kewajaran Pesanan Grosir (median Rp 1.475.000)"
-      },
-      {
-        "tanggal": "2026-03-11",
-        "tipe": "pengeluaran",
-        "kategori": "Transportasi",
-        "nominal": 115000,
-        "user": "Budi Santoso",
-        "skor_anomali": 3.37,
-        "alasan": "Rp 115.000 jauh di atas kewajaran Transportasi (median Rp 65.000)"
+        "user": "Fajar Gustiani",
+        "skor_anomali": 3.54,
+        "alasan": "Rp 3.870.000 jauh di atas kewajaran Pesanan Grosir (median Rp 1.480.000)"
       },
       {
         "tanggal": "2026-03-19",
@@ -659,17 +660,8 @@
         "kategori": "Penjualan Dorokdok",
         "nominal": 650000,
         "user": "Budi Santoso",
-        "skor_anomali": 3.29,
-        "alasan": "Rp 650.000 jauh di atas kewajaran Penjualan Dorokdok (median Rp 260.000)"
-      },
-      {
-        "tanggal": "2026-07-11",
-        "tipe": "pengeluaran",
-        "kategori": "Transportasi",
-        "nominal": 20000,
-        "user": "Budi Santoso",
-        "skor_anomali": 3.04,
-        "alasan": "Rp 20.000 jauh di bawah kewajaran Transportasi (median Rp 65.000)"
+        "skor_anomali": 3.13,
+        "alasan": "Rp 650.000 jauh di atas kewajaran Penjualan Dorokdok (median Rp 267.500)"
       }
     ],
     "hari_pengeluaran_tinggi": [],
@@ -678,75 +670,78 @@
   "konsentrasi": {
     "kategori_terbesar": {
       "nama": "Pesanan Grosir",
-      "persen": 71.1
+      "persen": 70.6
     },
-    "hhi_kategori": 0.566,
+    "hhi_kategori": 0.561,
     "channel_terbesar": {
       "nama": "reseller/toko oleh-oleh",
-      "persen": 73.3
+      "persen": 72.7
     }
   },
   "pola_waktu": {
     "rata_pemasukan_per_hari": {
-      "Senin": 163404,
-      "Selasa": 121086,
-      "Rabu": 330851,
-      "Kamis": 248404,
-      "Jumat": 231276,
-      "Sabtu": 252765,
-      "Minggu": 92340
+      "Senin": 164387,
+      "Selasa": 115816,
+      "Rabu": 311000,
+      "Kamis": 275500,
+      "Jumat": 233600,
+      "Sabtu": 243469,
+      "Minggu": 88571
     },
     "hari_terbaik": "Rabu",
     "hari_terlemah": "Minggu",
     "porsi_pemasukan_per_dekade_bulan_persen": {
-      "tgl 1-10": 22.9,
-      "tgl 11-20": 45.0,
-      "tgl 21-31": 32.2
+      "tgl 1-10": 22.3,
+      "tgl 11-20": 42.8,
+      "tgl 21-31": 34.9
     },
-    "porsi_akhir_pekan_persen": 24.0
+    "porsi_akhir_pekan_persen": 22.9
   },
   "peringatan_dini": [
-    "Pengeluaran bulan ini naik 21.3% dibanding rentang sama bulan lalu.",
-    "71.1% pemasukan bergantung pada satu kategori (Pesanan Grosir), risiko konsentrasi tinggi.",
-    "73.3% penjualan datang dari satu channel (reseller/toko oleh-oleh)."
+    "Margin bulan ini hanya -403.8% (di bawah 10%).",
+    "Bulan ini sedang RUGI Rp 1.575.000.",
+    "Pemasukan bulan ini turun 85.9% dibanding rentang sama bulan lalu.",
+    "70.6% pemasukan bergantung pada satu kategori (Pesanan Grosir), risiko konsentrasi tinggi.",
+    "72.7% penjualan datang dari satu channel (reseller/toko oleh-oleh).",
+    "Pernah ada 7 hari beruntun tanpa penjualan dalam 30 hari terakhir."
   ],
   "karyawan": [
     {
       "nama": "Budi Santoso",
       "role": "karyawan",
-      "jumlah_transaksi": 74,
-      "jumlah_pemasukan": 44,
-      "nilai_pemasukan": 14660000,
-      "nilai_pengeluaran": 2890000,
-      "rata_rata_transaksi": 237162,
-      "hari_aktif": 68
+      "jumlah_transaksi": 80,
+      "jumlah_pemasukan": 46,
+      "nilai_pemasukan": 15455000,
+      "nilai_pengeluaran": 3335000,
+      "rata_rata_transaksi": 234875,
+      "hari_aktif": 74
     },
     {
       "nama": "Siti Indriani",
       "role": "karyawan",
-      "jumlah_transaksi": 65,
-      "jumlah_pemasukan": 31,
-      "nilai_pemasukan": 6455000,
-      "nilai_pengeluaran": 13130000,
-      "rata_rata_transaksi": 301307,
-      "hari_aktif": 61
+      "jumlah_transaksi": 69,
+      "jumlah_pemasukan": 34,
+      "nilai_pemasukan": 7000000,
+      "nilai_pengeluaran": 13835000,
+      "rata_rata_transaksi": 301956,
+      "hari_aktif": 65
     },
     {
-      "nama": "Fajar Gustiana",
+      "nama": "Fajar Gustiani",
       "role": "admin",
-      "jumlah_transaksi": 62,
-      "jumlah_pemasukan": 27,
-      "nilai_pemasukan": 46450000,
-      "nilai_pengeluaran": 17575000,
-      "rata_rata_transaksi": 1032661,
-      "hari_aktif": 59
+      "jumlah_transaksi": 67,
+      "jumlah_pemasukan": 28,
+      "nilai_pemasukan": 48550000,
+      "nilai_pengeluaran": 19030000,
+      "rata_rata_transaksi": 1008656,
+      "hari_aktif": 63
     }
   ],
   "preprocessing": {
     "ringkasan": {
-      "baris_awal": 227,
-      "baris_valid": 201,
-      "baris_dibuang": 26,
+      "baris_awal": 226,
+      "baris_valid": 216,
+      "baris_dibuang": 10,
       "duplikat": 0,
       "outlier": 12,
       "missing_sebelum": {
@@ -765,11 +760,11 @@
       },
       "rentang_tanggal": [
         "2025-12-31",
-        "2026-11-23"
+        "2026-12-11"
       ],
-      "dibuang_masa_depan": 26,
-      "tanggal_acuan": "2026-11-23",
-      "skor_kualitas": 88.1
+      "dibuang_masa_depan": 10,
+      "tanggal_acuan": "2026-12-11",
+      "skor_kualitas": 94.7
     },
     "langkah": [
       {
@@ -802,9 +797,9 @@
       {
         "tahap": 5,
         "nama": "Pembuangan data tidak valid",
-        "detail": "Dibuang 26 baris (tanggal rusak: 0, tanggal di masa depan setelah 2026-11-23: 26, nominal <= 0/kosong: 0, tipe asing: 0).",
-        "dibuang": 26,
-        "dibuang_masa_depan": 26
+        "detail": "Dibuang 10 baris (tanggal rusak: 0, tanggal di masa depan setelah 2026-12-11: 10, nominal <= 0/kosong: 0, tipe asing: 0).",
+        "dibuang": 10,
+        "dibuang_masa_depan": 10
       },
       {
         "tahap": 6,
@@ -818,8 +813,8 @@
         "detail": "Channel kosong pada pengeluaran = \"Non-Penjualan\" (bukan data hilang, channel hanya relevan utk penjualan); channel kosong pada pemasukan = \"Tidak Diketahui\"; metode bayar = modus; lainnya = label default.",
         "diimputasi": {
           "sales_channel": {
-            "pemasukan->Tidak Diketahui": 1,
-            "pengeluaran->Non-Penjualan": 99
+            "pemasukan->Tidak Diketahui": 2,
+            "pengeluaran->Non-Penjualan": 108
           },
           "payment_method": 0,
           "category_name": 0,
@@ -846,10 +841,10 @@
       {
         "tahap": 11,
         "nama": "Skor kualitas data",
-        "detail": "Skor kualitas = 88.1/100 (penalti: data dibuang, duplikat, dan missing value yang bukan struktural).",
-        "skor": 88.1
+        "detail": "Skor kualitas = 94.7/100 (penalti: data dibuang, duplikat, dan missing value yang bukan struktural).",
+        "skor": 94.7
       }
     ]
   },
-  "rag_text": "=== INFO DATA ===\n- Sumber: transactions.csv | Data terakhir: 2026-11-23 | Tanggal acuan = hari ini (2026-11-23). 26 transaksi bertanggal masa depan dibuang saat preprocessing.\n\n=== RINGKASAN ALL-TIME ===\n- Total Pemasukan: Rp 67.565.000 | Pengeluaran: Rp 33.595.000 | Laba Bersih: Rp 33.970.000\n- Margin: 50.3% | Rata-rata transaksi pemasukan: Rp 662.401 | Total transaksi valid: 201\n\n=== KINERJA BULAN INI (November 2026) ===\n- Pendapatan: Rp 9.130.000 | Pengeluaran: Rp 3.305.000 | Laba: Rp 5.825.000\n\n=== BULAN INI vs BULAN LALU (rentang tanggal sama) ===\n- November 2026 (tgl 1-23): pemasukan Rp 9.130.000, pengeluaran Rp 3.305.000, laba Rp 5.825.000\n- Oktober 2026 (tgl 1-23, rentang sama): pemasukan Rp 2.965.000, pengeluaran Rp 2.725.000, laba Rp 240.000\n- Perubahan: {'pemasukan': 207.9, 'pengeluaran': 21.3, 'laba': 2327.1}\n- Penyebab utama: Pesanan Grosir (pemasukan) menambah laba sebesar Rp 3.845.000; Modal Tambahan (pemasukan) menambah laba sebesar Rp 2.000.000; Bahan Baku (pengeluaran) menekan laba sebesar Rp 920.000\n\n=== TREN BULANAN (parsial = bulan belum/tidak penuh, hati-hati menyimpulkan) ===\n- 2026-06: pendapatan Rp 3.735.000, pengeluaran Rp 3.060.000, laba Rp 675.000, margin 18.1%\n- 2026-07: pendapatan Rp 2.695.000, pengeluaran Rp 2.570.000, laba Rp 125.000, margin 4.6%\n- 2026-08: pendapatan Rp 2.265.000, pengeluaran Rp 2.675.000, laba Rp -410.000, margin -18.1%\n- 2026-09: pendapatan Rp 3.885.000, pengeluaran Rp 3.500.000, laba Rp 385.000, margin 9.9%\n- 2026-10: pendapatan Rp 4.675.000, pengeluaran Rp 2.775.000, laba Rp 1.900.000, margin 40.6%\n- 2026-11 (parsial): pendapatan Rp 9.130.000, pengeluaran Rp 3.305.000, laba Rp 5.825.000, margin 63.8%\n\n=== TOP 5 PRODUK/PEMASUKAN ===\n- Pesanan Grosir: Rp 48.050.000\n- Penjualan Dorokdok: Rp 16.425.000\n- Modal Tambahan: Rp 2.000.000\n- Penjualan Bumbu: Rp 1.090.000\n\n=== TOP 5 PENGELUARAN ===\n- Gaji Karyawan: Rp 12.600.000\n- Bahan Baku: Rp 12.170.000\n- Listrik dan Air: Rp 4.225.000\n- Gas dan Bahan Bakar Produksi: Rp 1.585.000\n- Kemasan: Rp 1.130.000\n\n=== CHANNEL & PEMBAYARAN (pemasukan) ===\n- Channel: reseller/toko oleh-oleh (Rp 48.050.000), toko (Rp 12.305.000), WhatsApp (Rp 3.240.000), Tidak Diketahui (Rp 2.000.000), media sosial (Rp 1.970.000)\n- Pembayaran: Tunai (Rp 37.555.000), QRIS (Rp 30.010.000)\n\n=== SKOR KESEHATAN BISNIS: 71.3/100 (grade B) ===\n- Terkuat: Profitabilitas | Terlemah: Stabilitas\n- Profitabilitas: 30.0/30 (Margin 90 hari terakhir 46.6% (target >= 25%))\n- Pertumbuhan: 20.0/20 (Pemasukan 30 hari terakhir +114.2% vs 30 hari sebelumnya)\n- Stabilitas: 1.4/20 (Fluktuasi pemasukan mingguan (CV) 0.93 (makin kecil makin stabil))\n- Diversifikasi: 7.8/15 (Kategori terbesar = 59% dari pemasukan (ideal < 40%))\n- Aktivitas penjualan: 12.1/15 (Ada penjualan di 57% hari dalam 30 hari terakhir (target >= 70%))\n\n=== BREAK-EVEN ===\n- Omzet impas: Rp 2.103.390/bulan (~Rp 70.113/hari). Rata-rata omzet Rp 5.791.500/bulan = di atas titik impas.\n\n=== PREDIKSI 14 HARI KE DEPAN ===\n- Total prediksi pemasukan Rp 5.858.605, pengeluaran Rp 1.617.400, laba Rp 4.241.204\n- Hari terkuat: Sabtu | Terlemah: Rabu\n- Proyeksi akhir November 2026: pemasukan Rp 11.949.039, laba Rp 7.846.011\n\n=== PERINGATAN DINI ===\n- Pengeluaran bulan ini naik 21.3% dibanding rentang sama bulan lalu.\n- 71.1% pemasukan bergantung pada satu kategori (Pesanan Grosir), risiko konsentrasi tinggi.\n- 73.3% penjualan datang dari satu channel (reseller/toko oleh-oleh).\n\n=== ANOMALI TERBESAR ===\n- 2026-11-23 Rp 120.000 jauh di bawah kewajaran Listrik dan Air (median Rp 370.000)\n- 2026-03-11 Rp 3.870.000 jauh di atas kewajaran Pesanan Grosir (median Rp 1.475.000)\n- 2026-03-11 Rp 115.000 jauh di atas kewajaran Transportasi (median Rp 65.000)\n\n=== POLA WAKTU ===\n- Hari terbaik: Rabu, terlemah: Minggu, tersibuk (jumlah transaksi): Sabtu\n- Porsi pemasukan per dekade bulan: {'tgl 1-10': 22.9, 'tgl 11-20': 45.0, 'tgl 21-31': 32.2}\n\n=== SDM ===\n- Karyawan terajin (input pemasukan): Budi Santoso (44 input)\n\n=== KUALITAS DATA (hasil preprocessing) ===\n- 227 baris mentah -> 201 valid; duplikat 0; outlier ditandai 12; skor kualitas 88.1/100"
+  "rag_text": "=== INFO DATA ===\n- Sumber: transactions.csv | Data terakhir: 2026-12-11 | Tanggal acuan = hari ini (2026-12-11). 10 transaksi bertanggal masa depan dibuang saat preprocessing.\n\n=== RINGKASAN ALL-TIME ===\n- Total Pemasukan: Rp 71.005.000 | Pengeluaran: Rp 36.200.000 | Laba Bersih: Rp 34.805.000\n- Margin: 49.0% | Rata-rata transaksi pemasukan: Rp 657.453 | Total transaksi valid: 216\n\n=== KINERJA BULAN INI (Desember 2026) ===\n- Pendapatan: Rp 390.000 | Pengeluaran: Rp 1.965.000 | Laba: Rp -1.575.000\n\n=== BULAN INI vs BULAN LALU (rentang tanggal sama) ===\n- Desember 2026 (tgl 1-11): pemasukan Rp 390.000, pengeluaran Rp 1.965.000, laba Rp -1.575.000\n- November 2026 (tgl 1-11, rentang sama): pemasukan Rp 2.765.000, pengeluaran Rp 1.990.000, laba Rp 775.000\n- Perubahan: {'pemasukan': -85.9, 'pengeluaran': -1.3, 'laba': -303.2}\n- Penyebab utama: Pesanan Grosir (pemasukan) menekan laba sebesar Rp 1.700.000; Penjualan Dorokdok (pemasukan) menekan laba sebesar Rp 510.000; Bahan Baku (pengeluaran) menambah laba sebesar Rp 465.000\n\n=== TREN BULANAN (parsial = bulan belum/tidak penuh, hati-hati menyimpulkan) ===\n- 2026-07: pendapatan Rp 2.695.000, pengeluaran Rp 2.570.000, laba Rp 125.000, margin 4.6%\n- 2026-08: pendapatan Rp 2.265.000, pengeluaran Rp 2.675.000, laba Rp -410.000, margin -18.1%\n- 2026-09: pendapatan Rp 3.885.000, pengeluaran Rp 3.500.000, laba Rp 385.000, margin 9.9%\n- 2026-10: pendapatan Rp 4.675.000, pengeluaran Rp 2.775.000, laba Rp 1.900.000, margin 40.6%\n- 2026-11: pendapatan Rp 12.180.000, pengeluaran Rp 3.945.000, laba Rp 8.235.000, margin 67.6%\n- 2026-12 (parsial): pendapatan Rp 390.000, pengeluaran Rp 1.965.000, laba Rp -1.575.000, margin -403.8%\n\n=== TOP 5 PRODUK/PEMASUKAN ===\n- Pesanan Grosir: Rp 50.150.000\n- Penjualan Dorokdok: Rp 17.610.000\n- Modal Tambahan: Rp 2.000.000\n- Penjualan Bumbu: Rp 1.195.000\n- Pendapatan Lain: Rp 50.000\n\n=== TOP 5 PENGELUARAN ===\n- Gaji Karyawan: Rp 13.500.000\n- Bahan Baku: Rp 12.875.000\n- Listrik dan Air: Rp 4.580.000\n- Gas dan Bahan Bakar Produksi: Rp 1.585.000\n- Kemasan: Rp 1.390.000\n\n=== CHANNEL & PEMBAYARAN (pemasukan) ===\n- Channel: reseller/toko oleh-oleh (Rp 50.150.000), toko (Rp 13.205.000), WhatsApp (Rp 3.630.000), Tidak Diketahui (Rp 2.050.000), media sosial (Rp 1.970.000)\n- Pembayaran: Tunai (Rp 40.605.000), QRIS (Rp 30.400.000)\n\n=== SKOR KESEHATAN BISNIS: 68.6/100 (grade B) ===\n- Terkuat: Profitabilitas | Terlemah: Stabilitas\n- Profitabilitas: 30.0/30 (Margin 90 hari terakhir 46.9% (target >= 25%))\n- Pertumbuhan: 20.0/20 (Pemasukan 30 hari terakhir +108.6% vs 30 hari sebelumnya)\n- Stabilitas: 2.8/20 (Fluktuasi pemasukan mingguan (CV) 0.86 (makin kecil makin stabil))\n- Diversifikasi: 7.3/15 (Kategori terbesar = 61% dari pemasukan (ideal < 40%))\n- Aktivitas penjualan: 8.6/15 (Ada penjualan di 40% hari dalam 30 hari terakhir (target >= 70%))\n\n=== BREAK-EVEN ===\n- Omzet impas: Rp 2.059.548/bulan (~Rp 68.651/hari). Rata-rata omzet Rp 6.372.272/bulan = di atas titik impas.\n\n=== PREDIKSI 14 HARI KE DEPAN ===\n- Total prediksi pemasukan Rp 4.878.029, pengeluaran Rp 1.879.364, laba Rp 2.998.664\n- Hari terkuat: Jumat | Terlemah: Rabu\n- Proyeksi akhir Desember 2026: pemasukan Rp 7.214.968, laba Rp 2.597.282\n\n=== PERINGATAN DINI ===\n- Margin bulan ini hanya -403.8% (di bawah 10%).\n- Bulan ini sedang RUGI Rp 1.575.000.\n- Pemasukan bulan ini turun 85.9% dibanding rentang sama bulan lalu.\n- 70.6% pemasukan bergantung pada satu kategori (Pesanan Grosir), risiko konsentrasi tinggi.\n- 72.7% penjualan datang dari satu channel (reseller/toko oleh-oleh).\n- Pernah ada 7 hari beruntun tanpa penjualan dalam 30 hari terakhir.\n\n=== ANOMALI TERBESAR ===\n- 2026-11-23 Rp 120.000 jauh di bawah kewajaran Listrik dan Air (median Rp 365.000)\n- 2026-11-29 Rp 200.000 jauh di atas kewajaran Transportasi (median Rp 65.000)\n- 2026-12-11 Rp 140.000 jauh di atas kewajaran Transportasi (median Rp 65.000)\n\n=== POLA WAKTU ===\n- Hari terbaik: Rabu, terlemah: Minggu, tersibuk (jumlah transaksi): Jumat\n- Porsi pemasukan per dekade bulan: {'tgl 1-10': 22.3, 'tgl 11-20': 42.8, 'tgl 21-31': 34.9}\n\n=== SDM ===\n- Karyawan terajin (input pemasukan): Budi Santoso (46 input)\n\n=== KUALITAS DATA (hasil preprocessing) ===\n- 226 baris mentah -> 216 valid; duplikat 0; outlier ditandai 12; skor kualitas 94.7/100"
 }

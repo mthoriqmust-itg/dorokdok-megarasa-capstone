@@ -4,7 +4,7 @@ import { Pencil, Trash2, Search, Filter, Calendar, Eye, Download } from 'lucide-
 import * as XLSX from 'xlsx';
 import jsPDF from 'jspdf';
 import autoTable from 'jspdf-autotable'; 
-import toast from 'react-hot-toast'; // <-- IMPORT TOAST
+import toast from 'react-hot-toast'; 
 import './Transactions.css';
 
 export default function Transactions() {
@@ -107,7 +107,6 @@ export default function Transactions() {
     const closeModal = () => { setIsModalOpen(false); setEditId(null); };
     const closeDetailModal = () => { setIsDetailOpen(false); setSelectedTrx(null); };
 
-    // PERBAIKAN FORMAT RUPIAH (Menggunakan Math.abs agar tidak dobel minus)
     const formatRp = (angka, type) => {
         const absAngka = Math.abs(Number(angka) || 0);
         const formatted = new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR' }).format(absAngka);
@@ -300,6 +299,7 @@ export default function Transactions() {
                             <tr>
                                 <th>Tanggal</th>
                                 <th>Kategori</th>
+                                <th>Keterangan</th>
                                 <th>Nominal</th>
                                 <th>Channel</th>
                                 <th>Aksi</th>
@@ -307,11 +307,15 @@ export default function Transactions() {
                         </thead>
                         <tbody>
                             {filteredTrx.length === 0 ? (
-                                <tr><td colSpan="5" className="text-center">Tidak ada data ditemukan.</td></tr>
+                                <tr><td colSpan="6" className="text-center">Tidak ada data ditemukan.</td></tr>
                             ) : filteredTrx.map((trx) => (
                                 <tr key={trx.id}>
                                     <td>{new Date(trx.date).toLocaleDateString('id-ID')}</td>
                                     <td><span className={`badge-cat ${trx.type}`}>{trx.category_name}</span></td>
+                                    
+                                    {/* TAMBAHAN KOLOM KETERANGAN */}
+                                    <td className="col-note" title={trx.note}>{trx.note || '-'}</td>
+                                    
                                     <td className={trx.type === 'pemasukan' ? 'text-green' : 'text-red'}>
                                         {formatRp(trx.amount, trx.type)}
                                     </td>
@@ -447,7 +451,6 @@ export default function Transactions() {
                             <div className="form-row">
                                 <div className="form-group">
                                     <label>Tanggal</label>
-                                    {/* KUNCI TANGGAL: Maksimal hari ini */}
                                     <input 
                                         type="date" 
                                         required 
@@ -458,7 +461,6 @@ export default function Transactions() {
                                 </div>
                                 <div className="form-group">
                                     <label>Nominal (Rp)</label>
-                                    {/* KUNCI NOMINAL: Minimal 1, dan blokir ketikan -, +, e */}
                                     <input 
                                         type="number" 
                                         required 

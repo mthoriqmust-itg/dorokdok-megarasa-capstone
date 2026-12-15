@@ -1,19 +1,277 @@
-.profile-page { max-width: 600px; margin: 0 auto; }
-.profile-page h1 { color: var(--text-main); margin-bottom: 20px; }
+/* =========================================
+   PROFILE PAGE
+   ========================================= */
+.profile-page {
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.profile-header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.profile-header-row h1 {
+    color: var(--text-main);
+    margin: 0;
+}
+
+/* Tombol masuk mode edit */
+.btn-edit-mode {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(245, 158, 11, 0.12);
+    color: #f59e0b;
+    border: 1px solid rgba(245, 158, 11, 0.3);
+    padding: 10px 16px;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.3s;
+    font-family: inherit;
+}
+
+.btn-edit-mode:hover {
+    background: #f59e0b;
+    color: #fff;
+    border-color: #f59e0b;
+}
+
+.btn-edit-mode:active {
+    transform: scale(0.97);
+}
+
+/* =========================================
+   CARD
+   ========================================= */
 .profile-card {
-    background: var(--bg-card); border: 1px solid var(--border-color);
-    border-radius: 20px; padding: 30px; box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03);
+    transition: 0.3s ease;
 }
+
+/* =========================================
+   AVATAR SECTION
+   ========================================= */
 .profile-avatar-section {
-    display: flex; flex-direction: column; align-items: center; margin-bottom: 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 30px;
 }
+
 .profile-avatar {
-    width: 120px; height: 120px; border-radius: 50%; object-fit: cover;
-    border: 4px solid var(--primary); margin-bottom: 15px;
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid var(--primary);
+    margin-bottom: 15px;
+    transition: 0.3s ease;
+    background: var(--bg-body);
 }
+
 .btn-upload {
-    background: var(--bg-body); color: var(--text-main); border: 1px solid var(--border-color);
-    padding: 8px 16px; border-radius: 10px; cursor: pointer; font-size: 13px; font-weight: 600;
+    background: var(--bg-body);
+    color: var(--text-main);
+    border: 1px solid var(--border-color);
+    padding: 8px 16px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    transition: 0.2s;
+    display: inline-block;
 }
-.profile-form { display: flex; flex-direction: column; gap: 20px; }
-.profile-form .form-group label { display: flex; align-items: center; gap: 8px; }
+
+.btn-upload:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+}
+
+/* =========================================
+   FORM
+   ========================================= */
+.profile-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.profile-form .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.profile-form .form-group label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+    color: var(--text-muted);
+    font-size: 14px;
+}
+
+.profile-form input {
+    width: 100%;
+    padding: 12px 16px;
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 15px;
+    transition: 0.3s;
+    box-sizing: border-box;
+}
+
+/* =========================================
+   MODE EDIT
+   ========================================= */
+.profile-card.is-editing .profile-form input {
+    background: var(--bg-body);
+    border: 2px solid var(--border-color);
+    color: var(--text-main);
+}
+
+.profile-card.is-editing .profile-form input:focus {
+    border-color: #f59e0b;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.15);
+}
+
+/* =========================================
+   MODE READ-ONLY (tidak bisa diedit)
+   ========================================= */
+.profile-card.is-readonly .profile-form input {
+    background: transparent;
+    border: 1px solid transparent;
+    color: var(--text-main);
+    font-weight: 500;
+    font-size: 16px;
+    padding-left: 0;
+    cursor: default;
+}
+
+.profile-card.is-readonly .profile-form input:focus {
+    outline: none;
+    box-shadow: none;
+}
+
+.profile-card.is-readonly .profile-avatar {
+    border-color: var(--border-color);
+}
+
+/* =========================================
+   ACTION BUTTONS (Batal / Simpan)
+   ========================================= */
+.profile-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 10px;
+}
+
+.profile-actions button {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+}
+
+/* =========================================
+   TOMBOL MODERN
+   ========================================= */
+.btn-secondary,
+.btn-primary {
+    padding: 12px 20px;
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-family: inherit;
+}
+
+.btn-secondary {
+    background: var(--bg-body);
+    color: var(--text-main);
+    border: 1px solid var(--border-color);
+}
+
+.btn-secondary:hover {
+    background: var(--border-color);
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #f59e0b 0%, #ea580c 100%);
+    color: #fff;
+    border: none;
+    box-shadow: 0 4px 6px rgba(245, 158, 11, 0.2);
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(245, 158, 11, 0.4);
+}
+
+.btn-primary:active,
+.btn-secondary:active {
+    transform: scale(0.97);
+}
+
+/* =========================================
+   RESPONSIVE
+   ========================================= */
+@media (max-width: 640px) {
+    .profile-page {
+        padding: 0 4px;
+    }
+
+    .profile-header-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .btn-edit-mode {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .profile-card {
+        padding: 22px 18px;
+        border-radius: 16px;
+    }
+
+    .profile-avatar {
+        width: 100px;
+        height: 100px;
+    }
+
+    .profile-actions {
+        flex-direction: column-reverse;
+    }
+
+    .profile-actions button {
+        width: 100%;
+    }
+}
+
+/* =========================================
+   DARK MODE FRIENDLY (opsional)
+   ========================================= */
+@media (prefers-color-scheme: dark) {
+    .profile-card {
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+    }
+
+    .profile-card.is-readonly .profile-form input {
+        color: var(--text-main);
+    }
+}

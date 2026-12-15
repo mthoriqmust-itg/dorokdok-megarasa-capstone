@@ -5,6 +5,8 @@ import { Send, Pin, Edit, Trash2, Plus, Download, Copy, Check, Maximize2, ZoomIn
 import ReactMarkdown from 'react-markdown';
 import './AIAssistant.css';
 
+const API_BASE = import.meta.env.VITE_API_URL || 'http://localhost:5000';
+
 /* ==========================================================================
    KONSTANTA & HELPER
    ========================================================================== */
@@ -23,8 +25,6 @@ const IMG_FULL = /^!\[[^\]]*\]\([^)]*\)$/;
 
 const hasMedia = (text = '') => IMG_REGEX.test(text);
 
-// Pecah teks jadi "unit" ketikan. Sintaks gambar dijadikan 1 unit utuh supaya
-// tidak ada kode markdown setengah jadi yang berkedip saat efek mengetik.
 const buildUnits = (text) =>
     text.split(IMG_SPLIT).flatMap((part) => (IMG_FULL.test(part) ? [part] : Array.from(part)));
 
@@ -41,7 +41,6 @@ const makeFileName = (title, src) => {
     return `Dorokdok_${slugify(title)}_${stamp}.${ext}`;
 };
 
-// Unduh gambar. Jika browser memblokir fetch (CORS), fallback membuka gambar di tab baru.
 async function downloadImage(src, title) {
     try {
         const res = await fetch(src, { mode: 'cors' });
@@ -70,7 +69,7 @@ const formatTime = (value) => {
 };
 
 /* ==========================================================================
-   KONTEKS MEDIA (supaya komponen gambar stabil & tidak remount saat mengetik)
+   KONTEKS MEDIA
    ========================================================================== */
 const MediaContext = createContext({ openLightbox: () => {}, onMediaLoad: () => {} });
 
@@ -83,11 +82,29 @@ function ChartImage({ src, alt }) {
     const [size, setSize] = useState(null);
     const [dl, setDl] = useState('idle'); // idle | loading | done
     const [attempt, setAttempt] = useState(0);
+    
+    // TAMBAHKAN STATE INI: Angka acak berdasarkan waktu saat ini
+    const [cacheBuster] = useState(() => Date.now());
 
     if (!src) return null;
 
     const title = (alt || 'Grafik').trim();
-    const url = attempt ? `${src}${src.includes('?') ? '&' : '?'}r=${attempt}` : src;
+    
+    // === PERBAIKAN URL GAMBAR DARI AI ===
+    let finalSrc = src;
+    if (finalSrc.includes('localhost:5000')) {
+        finalSrc = finalSrc.replace(/http:\/\/localhost:5000/g, '');
+    } else if (finalSrc.includes('127.0.0.1:5000')) {
+        finalSrc = finalSrc.replace(/http:\/\/127.0.0.1:5000/g, '');
+    }
+    
+    if (!finalSrc.startsWith('http') && !finalSrc.startsWith('data:')) {
+        finalSrc = `${API_BASE}${finalSrc.startsWith('/') ? '' : '/'}${finalSrc}`;
+    }
+    
+    // UBAH BARIS INI: Selalu tambahkan cacheBuster ke URL
+    const url = `${finalSrc}${finalSrc.includes('?') ? '&' : '?'}t=${cacheBuster}${attempt ? `&r=${attempt}` : ''}`;
+    
     const isWide = size && size.w / size.h > 1.55;
 
     const handleLoad = (e) => {
@@ -100,12 +117,12 @@ function ChartImage({ src, alt }) {
         e.stopPropagation();
         if (dl === 'loading') return;
         setDl('loading');
-        const ok = await downloadImage(url, title);
+        const ok = await downloadImage(finalSrc, title);
         setDl(ok ? 'done' : 'idle');
         if (ok) setTimeout(() => setDl('idle'), 2000);
     };
 
-    const open = () => status === 'loaded' && openLightbox({ src: url, title, size });
+    const open = () => status === 'loaded' && openLightbox({ src: finalSrc, title, size });
 
     const cls = ['chart-card', status === 'loaded' ? 'is-loaded' : '', status === 'error' ? 'is-error' : '', isWide ? 'is-wide' : '']
         .filter(Boolean).join(' ');
@@ -177,7 +194,6 @@ function ChartImage({ src, alt }) {
     );
 }
 
-// Komponen markdown dibuat di luar komponen utama agar identitasnya stabil.
 const mdComponents = {
     img: ChartImage,
     // eslint-disable-next-line no-unused-vars
@@ -252,7 +268,7 @@ function Lightbox({ item, onClose }) {
 }
 
 /* ==========================================================================
-   ITEM PESAN (memo: saat mengetik hanya pesan terakhir yang dirender ulang)
+   ITEM PESAN
    ========================================================================== */
 const MessageItem = memo(function MessageItem({ msg, isLast, isLiveTyping, userAvatar, aiAvatar }) {
     const isAssistant = msg.role === 'assistant';
@@ -316,21 +332,19 @@ export default function AIAssistant() {
     const listRef = useRef(null);
     const inputRef = useRef(null);
     const typingRef = useRef(null);
-    const stickRef = useRef(true);        // true = auto-scroll mengikuti pesan terbaru
-    const skipLoadRef = useRef(false);    // lewati fetch pesan saat sesi baru dibuat otomatis
+    const stickRef = useRef(true);
+    const skipLoadRef = useRef(false);
     const activeIdRef = useRef(null);
 
-    // Ambil data user dari localStorage
     const name = localStorage.getItem('name');
     const photo = localStorage.getItem('photo_url');
     const userAvatar = photo && photo !== 'NULL' && photo !== 'undefined'
-        ? `http://localhost:5000${photo}`
+        ? `${API_BASE}${photo}`
         : `https://ui-avatars.com/api/?name=${encodeURIComponent(name || 'User')}`;
 
-    const aiAvatar = 'http://localhost:5000/uploads/lol.png';
+    const aiAvatar = `${API_BASE}/uploads/lol.png`;
     const busy = isTyping || isLiveTyping;
 
-    /* ---------- scroll ---------- */
     const scrollToBottom = useCallback((smooth = true) => {
         const el = listRef.current;
         if (el) el.scrollTo({ top: el.scrollHeight, behavior: smooth ? 'smooth' : 'auto' });
@@ -351,7 +365,6 @@ export default function AIAssistant() {
         onMediaLoad: () => { if (stickRef.current) scrollToBottom(false); },
     }), [scrollToBottom]);
 
-    /* ---------- data ---------- */
     const fetchSessions = async () => {
         try {
             const res = await api.get('/chat/sessions');
@@ -366,7 +379,7 @@ export default function AIAssistant() {
         activeIdRef.current = activeSession?.id ?? null;
         clearInterval(typingRef.current);
 
-        if (skipLoadRef.current) { // sesi baru dibuat saat kirim pesan: jangan timpa pesan optimistis
+        if (skipLoadRef.current) {
             skipLoadRef.current = false;
             return;
         }
@@ -387,11 +400,10 @@ export default function AIAssistant() {
         if (stickRef.current) scrollToBottom(!isLiveTyping);
     }, [messages, isTyping, isLiveTyping, scrollToBottom]);
 
-    useEffect(() => { // fokus kembali ke input setelah AI selesai menjawab
+    useEffect(() => {
         if (!busy) inputRef.current?.focus();
     }, [busy]);
 
-    /* ---------- efek mengetik ---------- */
     const startTypewriter = (fullText) => {
         const units = buildUnits(fullText);
         const step = units.length > 900 ? 4 : units.length > 450 ? 2 : 1;
@@ -415,12 +427,11 @@ export default function AIAssistant() {
             if (i >= units.length) {
                 clearInterval(typingRef.current);
                 setIsLiveTyping(false);
-                fetchSessions(); // refresh sidebar untuk dapat judul baru
+                fetchSessions();
             }
         }, 12);
     };
 
-    /* ---------- kirim pesan ---------- */
     const submitMessage = async (rawText) => {
         const userMsg = (rawText || '').trim();
         if (!userMsg || busy) return;
@@ -430,7 +441,6 @@ export default function AIAssistant() {
 
         let currentSessionId = activeSession?.id;
 
-        // JIKA BELUM ADA SESI, BUAT OTOMATIS
         if (!currentSessionId) {
             try {
                 const res = await api.post('/chat/sessions');
@@ -446,7 +456,6 @@ export default function AIAssistant() {
             }
         }
 
-        // Tampilkan pesan user
         setMessages((prev) => [...prev, { role: 'user', content: userMsg, created_at: new Date().toISOString() }]);
         setIsTyping(true);
 
@@ -458,7 +467,6 @@ export default function AIAssistant() {
             });
             setIsTyping(false);
 
-            // User sudah pindah sesi saat menunggu: jawaban tetap tersimpan di DB, tidak perlu diketik di layar
             if (activeIdRef.current !== currentSessionId) { fetchSessions(); return; }
 
             startTypewriter(res.data.response || '');
@@ -471,7 +479,6 @@ export default function AIAssistant() {
 
     const handleSend = (e) => { e.preventDefault(); submitMessage(input); };
 
-    /* ---------- sesi ---------- */
     const handleNewChat = () => {
         clearInterval(typingRef.current);
         setIsLiveTyping(false);
@@ -491,11 +498,9 @@ export default function AIAssistant() {
         }
     };
 
-    /* ---------- render ---------- */
     return (
         <MediaContext.Provider value={mediaCtx}>
             <div className="ai-layout">
-                {/* KIRI: AREA CHAT */}
                 <div className="ai-chat-area">
                     <div className="ai-chat-header">
                         <div className="ai-chat-header__avatar">
@@ -576,7 +581,6 @@ export default function AIAssistant() {
                     </form>
                 </div>
 
-                {/* KANAN: SUB-SIDEBAR RIWAYAT */}
                 <div className="ai-sidebar">
                     <div className="ai-sidebar-header">
                         <h3>Riwayat Obrolan</h3>

@@ -47,12 +47,13 @@ def get_insights():
     return run_ds_script([])
 
 @app.get("/api/ds/grafik")
-def get_grafik(jenis: str, days: int = None, kategori: str = None, channel: str = None, tipe: str = None):
+def get_grafik(jenis: str, days: int = None, kategori: str = None, channel: str = None, tipe: str = None, horizon: int = None):
     args = ["grafik", f"--jenis={jenis}"]
     if days: args.append(f"--days={days}")
     if kategori: args.append(f"--kategori={kategori}")
     if channel: args.append(f"--channel={channel}")
     if tipe: args.append(f"--tipe={tipe}")
+    if horizon: args.append(f"--horizon={horizon}") # <-- TAMBAHKAN INI AGAR GRAFIK BISA TERIMA HORIZON
     return run_ds_script(args)
 
 @app.get("/api/ds/bandingkan")
@@ -63,7 +64,8 @@ def get_bandingkan(periode: str = "bulan", days: int = None):
 
 @app.get("/api/ds/forecast")
 def get_forecast(horizon: int = 14):
-    return run_ds_script(["forecast", f"--horizon={horizon}"])
+    # UBAH: Panggil perintah "grafik" agar mengembalikan teks + gambar markdown
+    return run_ds_script(["grafik", "--jenis=forecast", f"--horizon={horizon}"])
 
 @app.get("/api/ds/anomali")
 def get_anomali(top: int = 10, days: int = None):

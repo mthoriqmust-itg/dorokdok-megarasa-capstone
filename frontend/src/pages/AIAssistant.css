@@ -1,14 +1,22 @@
 /* ==========================================================================
    AIAssistant.css  |  Asisten Bisnis Dorokdok
-   Tema TIDAK diubah: semua warna mengikuti variabel global proyekmu
-   (--bg-body, --bg-card, --border-color, --text-main, --text-muted, --primary).
-   Nilai di dalam var(..., fallback) hanya cadangan bila variabel tidak ditemukan.
+   Tema: KUNING → ORANYE (selaras dengan Dashboard.css)
+   Mobile: layout ala ChatGPT / WhatsApp (riwayat jadi strip chip di atas,
+   pesan memenuhi lebar layar, input melayang dengan tombol kirim di dalam).
+
+   Warna latar/teks tetap mengikuti variabel global proyekmu
+   (--bg-body, --bg-card, --border-color, --text-main, --text-muted).
    ========================================================================== */
 
 /* ---------- Token lokal (dipakai juga oleh lightbox yang dirender di <body>) ---------- */
 .ai-layout,
 .ai-lightbox {
-    --ai-primary: var(--primary, #8b5cf6);
+    --ai-primary: #f59e0b;                 /* kuning-amber */
+    --ai-accent: #ea580c;                  /* oranye */
+    --ai-primary-deep: #ea580c;
+    --ai-primary-text: #b45309;            /* amber gelap: aman dibaca di tema terang */
+    --ai-grad: linear-gradient(135deg, #f59e0b 0%, #ea580c 100%);
+
     --ai-bg-body: var(--bg-body, #0f172a);
     --ai-bg-card: var(--bg-card, #1e293b);
     --ai-border: var(--border-color, rgba(148, 163, 184, 0.22));
@@ -17,14 +25,18 @@
     --ai-green: #10b981;
 
     --ai-primary-soft: color-mix(in srgb, var(--ai-primary) 10%, transparent);
-    --ai-primary-mid: color-mix(in srgb, var(--ai-primary) 22%, transparent);
-    --ai-primary-line: color-mix(in srgb, var(--ai-primary) 45%, transparent);
-    --ai-primary-deep: color-mix(in srgb, var(--ai-primary) 72%, #000);
+    --ai-primary-mid: color-mix(in srgb, var(--ai-primary) 24%, transparent);
+    --ai-primary-line: color-mix(in srgb, var(--ai-primary) 50%, transparent);
 
     --ai-ease: cubic-bezier(0.22, 1, 0.36, 1);
     --ai-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.16), 0 6px 16px -6px rgba(0, 0, 0, 0.22);
     --ai-shadow-md: 0 14px 34px -14px rgba(0, 0, 0, 0.5);
 }
+[data-theme="dark"] .ai-layout,
+[data-theme="dark"] .ai-lightbox { --ai-primary-text: #fbbf24; }
+
+/* Tinggi total area chat = layar - tinggi topbar aplikasi. Ubah angka ini bila perlu. */
+.ai-layout { --ai-offset: 100px; }
 
 /* ---------- Keyframes ---------- */
 @keyframes ai-fade        { from { opacity: 0; } to { opacity: 1; } }
@@ -43,7 +55,8 @@
    ========================================================================== */
 .ai-layout {
     display: flex;
-    height: calc(100vh - 100px);
+    height: calc(100vh - var(--ai-offset));
+    height: calc(100dvh - var(--ai-offset));
     background: var(--ai-bg-body);
     border-radius: 20px;
     border: 1px solid var(--ai-border);
@@ -66,11 +79,12 @@
     position: relative;
     flex: 1;
     min-width: 0;
+    min-height: 0;               /* FIX: penting saat layout kolom (mobile) — cegah area pesan "mendorong" layout & bikin scroll/input macet */
     display: flex;
     flex-direction: column;
     background:
         radial-gradient(860px 360px at 90% -12%, var(--ai-primary-soft), transparent 62%),
-        radial-gradient(620px 300px at -8% 112%, color-mix(in srgb, var(--ai-green) 7%, transparent), transparent 62%),
+        radial-gradient(620px 300px at -8% 112%, color-mix(in srgb, var(--ai-accent) 8%, transparent), transparent 62%),
         var(--ai-bg-card);
 }
 
@@ -104,7 +118,7 @@
     border: 2px solid transparent;
     background:
         linear-gradient(var(--ai-bg-card), var(--ai-bg-card)) padding-box,
-        linear-gradient(135deg, var(--ai-primary), var(--ai-green)) border-box;
+        linear-gradient(135deg, var(--ai-primary), var(--ai-accent)) border-box;
 }
 .ai-status-dot {
     position: absolute; right: -1px; bottom: -1px;
@@ -140,7 +154,7 @@
     display: inline-flex; align-items: center; gap: 6px;
     padding: 6px 12px;
     font-size: 11.5px; font-weight: 600; letter-spacing: 0.02em;
-    color: var(--ai-primary);
+    color: var(--ai-primary-text);
     background: var(--ai-primary-soft);
     border: 1px solid var(--ai-primary-mid);
     border-radius: 999px;
@@ -189,9 +203,9 @@
     content: '';
     position: absolute; inset: -4px;
     border-radius: 50%;
-    background: conic-gradient(from 0deg, var(--ai-primary), var(--ai-green), var(--ai-primary));
+    background: conic-gradient(from 0deg, var(--ai-primary), var(--ai-accent), var(--ai-primary));
     animation: ai-spin 9s linear infinite;
-    opacity: 0.85;
+    opacity: 0.9;
 }
 .ai-empty-avatar::after {           /* cahaya lembut di belakang avatar */
     content: '';
@@ -243,7 +257,7 @@
     transform: translate(-6px, -50%);
     opacity: 0;
     font-size: 15px;
-    color: var(--ai-primary);
+    color: var(--ai-primary-text);
     transition: transform 0.3s var(--ai-ease), opacity 0.25s;
 }
 .ai-suggestion:hover:not(:disabled) {
@@ -257,7 +271,7 @@
 .ai-suggestion:disabled { opacity: 0.55; cursor: not-allowed; }
 .ai-suggestion__label {
     font-size: 10.5px; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase;
-    color: var(--ai-primary);
+    color: var(--ai-primary-text);
 }
 .ai-suggestion__text { font-size: 13px; line-height: 1.45; font-weight: 500; }
 
@@ -290,7 +304,7 @@
     border: 2px solid transparent;
     background:
         linear-gradient(var(--ai-bg-card), var(--ai-bg-card)) padding-box,
-        linear-gradient(135deg, var(--ai-primary), var(--ai-green)) border-box;
+        linear-gradient(135deg, var(--ai-primary), var(--ai-accent)) border-box;
 }
 
 /* Bubble */
@@ -305,9 +319,11 @@
 }
 .ai-bubble.user {
     color: #fff;
-    background: linear-gradient(135deg, var(--ai-primary), var(--ai-primary-deep));
+    font-weight: 500;
+    text-shadow: 0 1px 1px rgba(124, 45, 18, 0.35);
+    background: var(--ai-grad);
     border-top-right-radius: 6px;
-    box-shadow: 0 10px 24px -12px var(--ai-primary-line), 0 1px 0 rgba(255, 255, 255, 0.18) inset;
+    box-shadow: 0 10px 24px -12px rgba(234, 88, 12, 0.6), 0 1px 0 rgba(255, 255, 255, 0.25) inset;
     white-space: pre-wrap;
 }
 .ai-bubble.assistant {
@@ -393,7 +409,7 @@
     animation: ai-pop 0.35s var(--ai-ease) both;
     transition: border-color 0.2s, background 0.2s;
 }
-.ai-jump-btn svg { color: var(--ai-primary); }
+.ai-jump-btn svg { color: var(--ai-primary-text); }
 .ai-jump-btn:hover { border-color: var(--ai-primary-line); background: var(--ai-primary-soft); }
 
 /* ==========================================================================
@@ -404,7 +420,7 @@
 .markdown-body > *:last-child { margin-bottom: 0; }
 .markdown-body p { margin: 0 0 11px; }
 .markdown-body p:last-child { margin: 0; }
-.markdown-body strong { color: var(--ai-primary); font-weight: 650; }
+.markdown-body strong { color: var(--ai-primary-text); font-weight: 650; }
 .markdown-body em { color: var(--ai-text); opacity: 0.9; }
 
 .markdown-body h1, .markdown-body h2, .markdown-body h3, .markdown-body h4 {
@@ -424,7 +440,7 @@
 .markdown-body li > ul, .markdown-body li > ol { margin: 4px 0 4px; }
 
 .markdown-body a {
-    color: var(--ai-primary);
+    color: var(--ai-primary-text);
     text-decoration: none;
     border-bottom: 1px solid var(--ai-primary-line);
     transition: border-color 0.2s, opacity 0.2s;
@@ -467,6 +483,7 @@
 .md-table-wrap {
     margin: 0 0 12px;
     overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
     border: 1px solid var(--ai-border);
     border-radius: 12px;
 }
@@ -481,13 +498,13 @@
 }
 .markdown-body td { padding: 9px 13px; border-bottom: 1px solid var(--ai-border); }
 .markdown-body tbody tr:last-child td { border-bottom: 0; }
-.markdown-body tbody tr:nth-child(even) td { background: color-mix(in srgb, var(--ai-primary) 3.5%, transparent); }
+.markdown-body tbody tr:nth-child(even) td { background: color-mix(in srgb, var(--ai-primary) 4%, transparent); }
 .markdown-body tbody tr { transition: background 0.2s; }
 .markdown-body tbody tr:hover td { background: var(--ai-primary-soft); }
 
 /* ==========================================================================
    KARTU GRAFIK / GAMBAR DARI AI
-   (ukuran: lebar maks 560px, grafik lebar seperti dashboard 680px, selalu responsif)
+   (lebar maks 560px, grafik lebar 680px, selalu responsif)
    ========================================================================== */
 .chart-card {
     display: block;
@@ -526,7 +543,7 @@
     display: inline-block;
     width: 8px; height: 8px;
     border-radius: 50%;
-    background: linear-gradient(135deg, var(--ai-primary), var(--ai-green));
+    background: var(--ai-grad);
     box-shadow: 0 0 0 3px var(--ai-primary-soft);
 }
 .chart-card__actions { display: flex; gap: 6px; flex-shrink: 0; }
@@ -547,15 +564,15 @@
 .chart-btn:disabled { opacity: 0.6; cursor: progress; }
 .chart-btn--icon { padding: 0; width: 30px; }
 .chart-btn--primary {
-    color: var(--ai-primary);
+    color: var(--ai-primary-text);
     background: var(--ai-primary-soft);
     border-color: var(--ai-primary-mid);
 }
 .chart-btn--primary:hover:not(:disabled) {
     color: #fff;
-    background: linear-gradient(135deg, var(--ai-primary), var(--ai-primary-deep));
+    background: var(--ai-grad);
     border-color: transparent;
-    box-shadow: 0 8px 18px -8px var(--ai-primary-line);
+    box-shadow: 0 8px 18px -8px rgba(234, 88, 12, 0.6);
 }
 .chart-btn.is-done { color: var(--ai-green); border-color: color-mix(in srgb, var(--ai-green) 45%, transparent); background: color-mix(in srgb, var(--ai-green) 10%, transparent); }
 .chart-btn .spin { animation: ai-spin 0.8s linear infinite; }
@@ -617,7 +634,7 @@
     padding: 2px 8px;
     border-radius: 6px;
     background: var(--ai-primary-soft);
-    color: var(--ai-primary);
+    color: var(--ai-primary-text);
     font-weight: 700; font-size: 10px; letter-spacing: 0.06em;
 }
 
@@ -640,7 +657,7 @@
     position: fixed; inset: 0;
     z-index: 9999;
     display: flex; flex-direction: column;
-    background: rgba(8, 11, 22, 0.8);
+    background: rgba(12, 8, 4, 0.82);
     -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
     animation: ai-fade 0.25s ease both;
     font-family: inherit;
@@ -669,8 +686,8 @@
     transition: background 0.2s, border-color 0.2s, transform 0.2s var(--ai-ease);
 }
 .ai-lb-btn:hover { background: rgba(255, 255, 255, 0.14); border-color: rgba(255, 255, 255, 0.28); transform: translateY(-1px); }
-.ai-lb-btn--primary { background: linear-gradient(135deg, var(--ai-primary), var(--ai-primary-deep)); border-color: transparent; }
-.ai-lb-btn--primary:hover { background: linear-gradient(135deg, var(--ai-primary), var(--ai-primary-deep)); filter: brightness(1.1); }
+.ai-lb-btn--primary { background: var(--ai-grad); border-color: transparent; }
+.ai-lb-btn--primary:hover { background: var(--ai-grad); filter: brightness(1.1); }
 .ai-lb-btn--icon { width: 36px; padding: 0; justify-content: center; }
 .ai-lb-btn:disabled { opacity: 0.6; cursor: progress; }
 
@@ -740,12 +757,12 @@
     display: flex; align-items: center; justify-content: center;
     color: #fff;
     cursor: pointer;
-    background: linear-gradient(135deg, var(--ai-primary), var(--ai-primary-deep));
-    box-shadow: 0 12px 24px -12px var(--ai-primary-line), 0 1px 0 rgba(255, 255, 255, 0.2) inset;
+    background: var(--ai-grad);
+    box-shadow: 0 12px 24px -12px rgba(234, 88, 12, 0.65), 0 1px 0 rgba(255, 255, 255, 0.25) inset;
     transition: transform 0.25s var(--ai-ease), box-shadow 0.3s, opacity 0.25s, filter 0.25s;
 }
 .ai-input-area button svg { transition: transform 0.3s var(--ai-ease); }
-.ai-input-area button:hover:not(:disabled) { transform: translateY(-2px) scale(1.05); box-shadow: 0 16px 28px -12px var(--ai-primary-line); }
+.ai-input-area button:hover:not(:disabled) { transform: translateY(-2px) scale(1.05); box-shadow: 0 16px 28px -12px rgba(234, 88, 12, 0.7); }
 .ai-input-area button:hover:not(:disabled) svg { transform: translate(2px, -2px); }
 .ai-input-area button:active:not(:disabled) { transform: scale(0.94); }
 .ai-input-area button:disabled { opacity: 0.4; cursor: not-allowed; filter: grayscale(0.5); box-shadow: none; }
@@ -774,14 +791,15 @@
     display: inline-flex; align-items: center; gap: 5px;
     padding: 7px 13px;
     border: none; border-radius: 9px;
-    background: linear-gradient(135deg, var(--ai-primary), var(--ai-primary-deep));
+    background: var(--ai-grad);
     color: #fff;
     font-size: 12px; font-weight: 600;
+    text-shadow: 0 1px 1px rgba(124, 45, 18, 0.3);
     cursor: pointer;
-    box-shadow: 0 8px 18px -10px var(--ai-primary-line);
+    box-shadow: 0 8px 18px -10px rgba(234, 88, 12, 0.7);
     transition: transform 0.25s var(--ai-ease), box-shadow 0.3s, filter 0.2s;
 }
-.btn-new-chat:hover { transform: translateY(-1px); box-shadow: 0 12px 22px -10px var(--ai-primary-line); filter: brightness(1.08); }
+.btn-new-chat:hover { transform: translateY(-1px); box-shadow: 0 12px 22px -10px rgba(234, 88, 12, 0.75); filter: brightness(1.06); }
 .btn-new-chat:active { transform: scale(0.96); }
 
 .ai-sessions-list {
@@ -813,7 +831,7 @@
     position: absolute; left: 0; top: 50%;
     width: 3px; height: 0;
     border-radius: 0 3px 3px 0;
-    background: linear-gradient(180deg, var(--ai-primary), var(--ai-green));
+    background: linear-gradient(180deg, var(--ai-primary), var(--ai-accent));
     transform: translateY(-50%);
     transition: height 0.3s var(--ai-ease);
 }
@@ -837,33 +855,278 @@
     cursor: pointer;
     transition: color 0.2s, background 0.2s;
 }
-.session-actions button:hover { color: var(--ai-primary); background: var(--ai-primary-soft); }
+.session-actions button:hover { color: var(--ai-primary-text); background: var(--ai-primary-soft); }
 .session-actions button:last-child:hover { color: #ef4444; background: rgba(239, 68, 68, 0.12); }
 .text-gold { color: #f59e0b; }
 
 /* ==========================================================================
-   RESPONSIF & AKSESIBILITAS
+   RESPONSIF
    ========================================================================== */
+
+/* ---------- Tablet landscape / laptop kecil ---------- */
 @media (max-width: 1100px) {
     .ai-sidebar { width: 240px; }
     .ai-chat-header__badge { display: none; }
+    .ai-msg-wrapper { max-width: min(92%, 900px); }
 }
+
+/* ---------- Tablet portrait & HP: layout ala ChatGPT ---------- */
 @media (max-width: 800px) {
-    .ai-layout { flex-direction: column-reverse; height: calc(100vh - 80px); }
-    .ai-sidebar { width: 100%; max-height: 148px; border-left: 0; border-bottom: 1px solid var(--ai-border); }
-    .ai-sidebar-header { padding: 12px 16px; }
-    .ai-msg-wrapper { max-width: 96%; }
-    .ai-chat-messages { padding: 20px 14px 12px; }
-    .ai-input-area { padding: 12px 14px 14px; }
-    .chart-btn span { display: none; }
-    .chart-btn--primary { padding: 0; width: 30px; }
-    .ai-jump-btn { bottom: 84px; }
+    .ai-layout {
+        --ai-offset: 84px;                 /* sesuaikan dengan tinggi topbar aplikasimu */
+        flex-direction: column;
+        min-height: 420px;
+        border-radius: 16px;
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    /* --- Riwayat: strip chip horizontal di paling atas --- */
+    .ai-sidebar {
+        order: -1;
+        width: 100%;
+        flex-direction: row;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 10px;
+        border-left: 0;
+        border-bottom: 1px solid var(--ai-border);
+
+        /* FIX: pastikan strip riwayat berada di atas area chat (yang position: relative)
+           dan jadi acuan untuk overlay fade kanan di bawah. */
+        position: relative;
+        z-index: 2;
+    }
+
+    /* FIX: pengganti mask-image. Dulu fade kanan dipasang lewat mask-image di
+       .ai-sessions-list — di WebKit/HP mask itu ikut "mematikan" area sentuh
+       chip paling kanan sehingga tap terasa nyangkut/gak bisa klik. Sekarang
+       fade dibuat sebagai overlay gradient dengan pointer-events: none,
+       tampilan sama tapi tap tetap tembus ke chip. */
+    .ai-sidebar::after {
+        content: '';
+        position: absolute;
+        top: 8px;
+        right: 10px;
+        bottom: 8px;
+        width: 24px;
+        border-radius: 0 999px 999px 0;
+        background: linear-gradient(90deg, transparent, var(--ai-bg-body) 72%);
+        pointer-events: none;
+        z-index: 1;
+    }
+
+    .ai-sidebar-header { display: contents; }      /* tombol "Baru" jadi anak langsung strip */
+    .ai-sidebar-header h3 { display: none; }
+    .btn-new-chat {
+        order: -1;
+        flex-shrink: 0;
+        height: 34px;
+        padding: 0 13px;
+        border-radius: 999px;
+        font-size: 12px;
+    }
+
+    .ai-sessions-list {
+        flex: 1; min-width: 0;
+        flex-direction: row; align-items: center;
+        gap: 6px;
+        padding: 2px 14px 2px 0;
+        overflow-x: auto; overflow-y: hidden;
+        overscroll-behavior-x: contain;
+        -webkit-overflow-scrolling: touch;
+        scroll-snap-type: x proximity;
+        scrollbar-width: none;
+        /* FIX: mask-image di sini dihapus (diganti .ai-sidebar::after di atas)
+           karena mask pada scroll-container mobile bikin chip ujung kanan
+           tidak bisa di-tap. */
+    }
+    .ai-sessions-list::-webkit-scrollbar { display: none; }
+    .ai-sessions-empty { margin: 0; padding: 0 6px; font-size: 12px; white-space: nowrap; }
+    .ai-sessions-empty br { display: none; }
+
+    .ai-session-item {
+        flex: 0 0 auto;
+        max-width: 210px;
+        height: 34px;
+        padding: 0 12px;
+        gap: 4px;
+        border-radius: 999px;
+        border: 1px solid var(--ai-border);
+        background: var(--ai-bg-card);
+        font-size: 12.5px;
+        scroll-snap-align: start;
+        animation: none;
+
+        /* FIX: tap langsung dianggap klik (bukan long-press / double-tap zoom /
+           seleksi teks) supaya chip riwayat tidak terasa "stuck" saat dipilih. */
+        touch-action: manipulation;
+        -webkit-user-select: none;
+        user-select: none;
+        -webkit-touch-callout: none;
+    }
+    .ai-session-item::before { display: none; }
+    .ai-session-item:hover { transform: none; background: var(--ai-bg-card); }
+    .ai-session-item:active { transform: scale(0.97); }
+    .ai-session-item.active {
+        background: var(--ai-primary-mid);
+        border-color: var(--ai-primary-line);
+    }
+    .session-title { max-width: 150px; padding-right: 0; }
+    .ai-session-item.active .session-title { max-width: 96px; padding-right: 2px; }
+
+    /* aksi (sematkan/ubah/hapus) hanya muncul di chip yang aktif */
+    .ai-session-item .session-actions { display: none; }
+    .ai-session-item.active .session-actions { display: flex; gap: 0; margin-right: -6px; }
+    .session-actions button { width: 28px; height: 28px; border-radius: 50%; }
+
+    /* --- Header chat: ringkas --- */
+    .ai-chat-header { padding: 10px 14px; gap: 10px; }
+    .ai-chat-header__avatar { width: 36px; height: 36px; }
+    .ai-status-dot { width: 10px; height: 10px; }
+    .ai-chat-header h2 { font-size: 14.5px; }
+    .ai-chat-header__text p { font-size: 11px; }
+
+    /* --- Daftar pesan: penuh lebar --- */
+    .ai-chat-messages { padding: 14px 12px 10px; gap: 16px; }
+
+    .ai-msg-wrapper { max-width: 100%; gap: 8px; }
+    .ai-msg-wrapper.user { max-width: 88%; }
+    .ai-msg-wrapper.user .ai-avatar-img { display: none; }      /* seperti ChatGPT: pesan user tanpa avatar */
+    .ai-avatar-img { width: 28px; height: 28px; border-width: 1.5px; }
+    .ai-msg-wrapper.assistant .ai-msg-col { flex: 0 1 auto; max-width: calc(100% - 36px); }
+    .ai-msg-wrapper.has-media .ai-msg-col { flex: 1 1 auto; }
+
+    .ai-bubble { padding: 10px 13px; border-radius: 16px; font-size: 14px; line-height: 1.6; }
+    .ai-bubble.user { border-top-right-radius: 5px; }
+    .ai-bubble.assistant { border-top-left-radius: 5px; }
+    .ai-bubble.typing { padding: 10px 14px; gap: 10px; }
+    .typing-label { font-size: 11.5px; }
+    .ai-msg-meta { opacity: 0.85; transform: none; }
+
+    /* --- Markdown --- */
+    .markdown-body h1 { font-size: 16px; }
+    .markdown-body h2 { font-size: 15px; }
+    .markdown-body h3 { font-size: 14px; }
+    .markdown-body h1, .markdown-body h2, .markdown-body h3, .markdown-body h4 { margin: 14px 0 6px; }
+    .markdown-body ul, .markdown-body ol { padding-left: 20px; }
+    .markdown-body pre { padding: 10px 12px; }
+    .markdown-body table { font-size: 12px; }
+    .markdown-body th { padding: 7px 10px; font-size: 10.5px; }
+    .markdown-body td { padding: 7px 10px; }
+
+    /* --- Kartu grafik --- */
+    .chart-card, .chart-card.is-wide { width: 100%; margin: 10px 0 6px; border-radius: 14px; }
+    .chart-card:hover { transform: none; }
+    .chart-card__bar { padding: 7px 8px 7px 12px; }
+    .chart-btn { height: 34px; min-width: 34px; }
+    .chart-card__actions .chart-btn span { display: none; }       /* hanya ikon, tombol "Coba lagi" tetap berteks */
+    .chart-card__actions .chart-btn--primary { padding: 0; width: 34px; }
+    .chart-card__frame { padding: 6px; }
+    .chart-skeleton { inset: 6px; }
+    .chart-card:not(.is-loaded):not(.is-error) .chart-card__frame { min-height: 170px; }
+    .chart-card__hint { display: none; }
+    .chart-card__foot { padding: 6px 12px; }
+
+    /* --- Empty state --- */
+    .ai-empty-state { padding: 4px 0; }
+    .ai-empty-avatar { width: 68px; height: 68px; margin-bottom: 16px; }
+    .ai-empty-avatar::after { inset: -18px; }
+    .ai-empty-avatar img { border-width: 3px; }
+    .ai-empty-state h3 { font-size: 18px; padding: 0 8px; }
+    .ai-empty-state > p { font-size: 12.5px; padding: 0 12px; }
+
+    /* saran: 2 baris yang bisa digeser ke samping (hemat tempat) */
+    .ai-suggestions {
+        width: calc(100% + 24px);
+        margin: 20px -12px 0;
+        padding: 2px 12px 6px;
+        display: grid;
+        grid-template-columns: none;
+        grid-template-rows: repeat(2, auto);
+        grid-auto-flow: column;
+        grid-auto-columns: min(72%, 250px);
+        gap: 8px;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        scroll-padding: 0 12px;
+        overscroll-behavior-x: contain;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+    }
+    .ai-suggestions::-webkit-scrollbar { display: none; }
+    .ai-suggestion { padding: 10px 12px; border-radius: 12px; gap: 3px; scroll-snap-align: start; }
+    .ai-suggestion::after { display: none; }
+    .ai-suggestion__label { font-size: 10px; }
+    .ai-suggestion__text { font-size: 12.5px; line-height: 1.4; }
+
+    /* --- Input: pil melayang, tombol kirim di dalam --- */
+    .ai-input-area {
+        gap: 0;
+        padding: 8px 10px calc(10px + env(safe-area-inset-bottom, 0px));
+    }
+    .ai-input-area input {
+        height: 46px;
+        box-sizing: border-box;
+        padding: 0 48px 0 16px;
+        font-size: 16px;                    /* 16px mencegah iOS memperbesar layar saat fokus */
+    }
+    .ai-input-area button {
+        width: 36px; height: 36px;
+        margin: 0 5px 0 -41px;              /* menumpuk di dalam kolom input */
+    }
+    .ai-input-area button svg { width: 18px; height: 18px; }
+    .ai-input-area button:hover:not(:disabled) { transform: none; box-shadow: 0 12px 24px -12px rgba(234, 88, 12, 0.65); }
+    .ai-input-area button:hover:not(:disabled) svg { transform: none; }
+
+    .ai-jump-btn { bottom: calc(74px + env(safe-area-inset-bottom, 0px)); padding: 7px 12px; font-size: 11.5px; }
+
+    /* --- Lightbox --- */
+    .ai-lightbox__bar { padding: 10px 12px; gap: 10px; }
+    .ai-lightbox__title { font-size: 12.5px; }
+    .ai-lb-btn { height: 40px; }
+    .ai-lb-btn--icon { width: 40px; }
+    .ai-lightbox__stage { padding: 0 8px 8px; }
+    .ai-lightbox__img {
+        max-width: 100%;
+        max-height: calc(100vh - 120px);
+        max-height: calc(100dvh - 120px);
+        padding: 8px;
+        border-radius: 10px;
+    }
+    .ai-lightbox__hint { display: none; }
 }
+
+/* ---------- HP kecil ---------- */
+@media (max-width: 400px) {
+    .ai-chat-header__text p { display: none; }
+    .ai-chat-header { padding: 9px 12px; }
+    .ai-bubble { font-size: 13.5px; }
+    .ai-msg-wrapper.user { max-width: 92%; }
+    .ai-suggestions { grid-auto-columns: 78%; }
+    .ai-lb-btn--primary { font-size: 0; gap: 0; width: 40px; padding: 0; justify-content: center; }
+    .ai-lb-btn--primary svg { width: 16px; height: 16px; }
+}
+
+/* ---------- HP landscape (layar pendek): beri ruang maksimal untuk chat ---------- */
+@media (max-width: 900px) and (max-height: 480px) {
+    .ai-layout { --ai-offset: 24px; min-height: 0; }
+    .ai-chat-header { display: none; }
+    .ai-empty-avatar { display: none; }
+    .ai-empty-state > p { display: none; }
+    .ai-suggestions { margin-top: 10px; }
+}
+
+/* ---------- Perangkat sentuh ---------- */
 @media (hover: none) {
     .ai-msg-meta { opacity: 0.75; transform: none; }
     .session-actions { display: flex; }
     .chart-card__hint { display: none; }
+    .ai-suggestion:hover:not(:disabled) { transform: none; box-shadow: none; background: color-mix(in srgb, var(--ai-bg-body) 70%, transparent); border-color: var(--ai-border); }
+    .ai-suggestion:active:not(:disabled) { transform: scale(0.98); background: var(--ai-primary-soft); border-color: var(--ai-primary-line); }
+    .chart-btn:hover:not(:disabled) { transform: none; }
 }
+
+/* ---------- Aksesibilitas ---------- */
 @media (prefers-reduced-motion: reduce) {
     .ai-layout *, .ai-lightbox * , .ai-layout, .ai-lightbox {
         animation-duration: 0.001ms !important;

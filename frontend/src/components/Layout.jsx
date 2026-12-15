@@ -6,6 +6,8 @@ import {
 } from 'lucide-react';
 import './Layout.css';
 
+const API_BASE = import.meta.env.VITE_API_URL || 'http://localhost:5000';
+
 const NAV = [
     { to: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
     { to: '/transactions', label: 'Transaksi', icon: ArrowLeftRight },
@@ -24,7 +26,7 @@ export default function Layout({ children }) {
     // Ambil foto dari localStorage
     const savedPhoto = localStorage.getItem('photo_url');
     const hasValidPhoto = savedPhoto && savedPhoto !== 'undefined' && savedPhoto !== 'null';
-    const currentUserPhoto = hasValidPhoto ? `http://localhost:5000${savedPhoto}` : null;
+    const currentUserPhoto = hasValidPhoto ? `${API_BASE}${savedPhoto}` : null;
 
     const [imgError, setImgError] = useState(false);
     const [isSidebarOpen, setIsSidebarOpen] = useState(false);

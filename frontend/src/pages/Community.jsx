@@ -1,9 +1,17 @@
 import { useState, useEffect, useRef } from 'react';
 import api from '../services/api';
-import { Heart, MessageCircle, Image as ImageIcon, Send, X, Pin, Trash2, Edit, Megaphone, ChevronLeft, ChevronRight, MoreVertical, Bold } from 'lucide-react';
+import { Heart, MessageCircle, Image as ImageIcon, Send, X, Pin, Trash2, Edit, Megaphone, ChevronLeft, ChevronRight, MoreVertical } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import ReactMarkdown from 'react-markdown';
+import ReactQuill from 'react-quill-new';
+import 'react-quill-new/dist/quill.snow.css';
+import QuillBetterTable from 'quill-better-table';
+import 'quill-better-table/dist/quill-better-table.css'; // Impor CSS-nya juga
 import './Community.css';
+
+const API_BASE = import.meta.env.VITE_API_URL || 'http://localhost:5000';
+
+const isHTML = (str) => /<[a-z][\s\S]*>/i.test(str);
 
 const getRelativeTime = (dateString) => {
     const date = new Date(dateString);
@@ -19,9 +27,23 @@ const getRelativeTime = (dateString) => {
     return date.toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
 };
 
+// KONFIGURASI TOOLBAR QUILL (SUDAH ADA TABEL & TOMBOL TAMBAH BARIS/KOLOM)
+const quillModules = {
+    toolbar: [
+        ['bold', 'italic', 'underline', 'strike'],
+        [{ 'list': 'ordered'}, { 'list': 'bullet' }],
+        ['table', 'link'], // 'table' memunculkan grid bebas (seperti Word)
+        ['clean']
+    ],
+};
+
 export default function Community() {
     const [posts, setPosts] = useState([]);
-    const [chats, setChats] = useState([]);
+    
+    const [allChats, setAllChats] = useState([]);
+    const [displayedChats, setDisplayedChats] = useState([]);
+    const [chatLimit, setChatLimit] = useState(50);
+    
     const [newPost, setNewPost] = useState('');
     const [postImages, setPostImages] = useState([]);
     const [imagePreviews, setImagePreviews] = useState([]);
@@ -31,30 +53,30 @@ export default function Community() {
     const [commentText, setCommentText] = useState({});
     const [replyTo, setReplyTo] = useState(null); 
     
-    // State Edit Post & Comment
     const [editPostId, setEditPostId] = useState(null);
     const [editContent, setEditContent] = useState('');
     const [editCommentId, setEditCommentId] = useState(null);
     const [editCommentContent, setEditCommentContent] = useState('');
     
     const [chatMessage, setChatMessage] = useState('');
-
     const [commentLimits, setCommentLimits] = useState({}); 
     const [replyLimits, setReplyLimits] = useState({}); 
-    const [expandedPosts, setExpandedPosts] = useState({}); // State untuk Lihat Selengkapnya Caption
+    const [expandedPosts, setExpandedPosts] = useState({}); 
     const [openMenuId, setOpenMenuId] = useState(null);
+
+    const [openCommentsMobile, setOpenCommentsMobile] = useState({});
+    const [isChatOpenMobile, setIsChatOpenMobile] = useState(false);
 
     const role = localStorage.getItem('role');
     const name = localStorage.getItem('name');
     const userId = localStorage.getItem('id');
     const savedPhoto = localStorage.getItem('photo_url');
     const hasValidPhoto = savedPhoto && savedPhoto !== 'undefined' && savedPhoto !== 'null';
-    const currentUserPhoto = hasValidPhoto ? `http://localhost:5000${savedPhoto}` : `https://ui-avatars.com/api/?name=${name}`;
+    const currentUserPhoto = hasValidPhoto ? `${API_BASE}${savedPhoto}` : `https://ui-avatars.com/api/?name=${name}`;
     
     const chatContainerRef = useRef(null);
     const prevChatLength = useRef(0);
     const commentInputRefs = useRef({});
-    const textareaRef = useRef(null); // Ref untuk toolbar Bold
 
     const fetchPosts = async () => {
         try {
@@ -66,7 +88,27 @@ export default function Community() {
     const fetchChats = async () => {
         try {
             const res = await api.get('/community/chats');
-            setChats(res.data);
+            const fetchedChats = res.data;
+            setAllChats(fetchedChats);
+
+            const sliced = fetchedChats.slice(-chatLimit);
+            setDisplayedChats(sliced);
+
+            const container = chatContainerRef.current;
+            if (container) {
+                const isAtBottom = container.scrollHeight - container.scrollTop - container.clientHeight < 150;
+                if (prevChatLength.current === 0) {
+                    setTimeout(() => {
+                        container.scrollTop = container.scrollHeight;
+                    }, 100);
+                } 
+                else if (fetchedChats.length > prevChatLength.current && isAtBottom) {
+                    setTimeout(() => {
+                        container.scrollTop = container.scrollHeight;
+                    }, 100);
+                }
+            }
+            prevChatLength.current = fetchedChats.length;
         } catch (error) { console.error(error); }
     };
 
@@ -86,44 +128,28 @@ export default function Community() {
             clearInterval(interval);
             document.removeEventListener('click', handleClickOutside);
         };
-    }, []);
+    }, [chatLimit]);
 
-    useEffect(() => {
-        if (chats.length > prevChatLength.current) {
-            const container = chatContainerRef.current;
-            if (container) {
-                const isAtBottom = container.scrollHeight - container.scrollTop - container.clientHeight < 150;
-                if (isAtBottom) {
-                    setTimeout(() => { container.scrollTop = container.scrollHeight; }, 100);
-                }
-            }
-            prevChatLength.current = chats.length;
+    const handleChatScroll = () => {
+        const container = chatContainerRef.current;
+        if (!container) return;
+
+        if (container.scrollTop === 0 && chatLimit < allChats.length) {
+            const oldHeight = container.scrollHeight;
+            const oldTop = container.scrollTop;
+            
+            const newLimit = chatLimit + 50;
+            setChatLimit(newLimit);
+            
+            const sliced = allChats.slice(-newLimit);
+            setDisplayedChats(sliced);
+
+            setTimeout(() => {
+                container.scrollTop = container.scrollHeight - oldHeight + oldTop;
+            }, 0);
         }
-    }, [chats]);
-
-    // --- FUNGSI TOOLBAR BOLD ---
-    const insertBoldText = () => {
-        const textarea = textareaRef.current;
-        if (!textarea) return;
-        
-        const start = textarea.selectionStart;
-        const end = textarea.selectionEnd;
-        const text = textarea.value;
-        const before = text.substring(0, start);
-        const selected = text.substring(start, end);
-        const after = text.substring(end, text.length);
-
-        const newText = `${before}**${selected || 'teks tebal'}**${after}`;
-        setNewPost(newText);
-        
-        // Fokus kembali ke textarea setelah di-klik
-        setTimeout(() => {
-            textarea.focus();
-            textarea.setSelectionRange(start + 2, start + 2 + (selected.length || 10));
-        }, 0);
     };
 
-    // --- POSTINGAN ---
     const handleImageChange = (e) => {
         const files = Array.from(e.target.files);
         if (postImages.length + files.length > 10) return alert('Maksimal 10 foto!');
@@ -139,11 +165,13 @@ export default function Community() {
 
     const submitPost = async (e) => {
         e.preventDefault();
-        if (!newPost.trim() && postImages.length === 0) return;
+        if (!newPost.trim() || newPost === '<p><br></p>') return;
+        
         const formData = new FormData();
-        formData.append('content', newPost);
+        formData.append('content', newPost); 
         formData.append('post_type', postType);
         postImages.forEach(img => formData.append('images', img));
+        
         try {
             await api.post('/community/posts', formData, { headers: { 'Content-Type': 'multipart/form-data' } });
             setNewPost(''); setPostImages([]); setImagePreviews([]); setPostType('normal');
@@ -174,10 +202,21 @@ export default function Community() {
         } catch (error) { alert(error.response?.data?.message || 'Gagal edit'); }
     };
 
-    // --- KOMENTAR ---
     const scrollToComment = (postId) => {
-        commentInputRefs.current[postId]?.focus();
-        commentInputRefs.current[postId]?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        if (window.innerWidth <= 900) {
+            setOpenCommentsMobile(prev => ({ ...prev, [postId]: true }));
+            setTimeout(() => {
+                commentInputRefs.current[postId]?.focus();
+                commentInputRefs.current[postId]?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }, 150);
+        } else {
+            commentInputRefs.current[postId]?.focus();
+            commentInputRefs.current[postId]?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+    };
+
+    const toggleCommentsMobile = (postId) => {
+        setOpenCommentsMobile(prev => ({ ...prev, [postId]: !prev[postId] }));
     };
 
     const submitComment = async (postId) => {
@@ -218,7 +257,6 @@ export default function Community() {
         fetchPosts();
     };
 
-    // --- CHAT ---
     const sendChat = async (e) => {
         e.preventDefault();
         if(!chatMessage.trim()) return;
@@ -226,6 +264,11 @@ export default function Community() {
             await api.post('/community/chats', { message: chatMessage });
             setChatMessage('');
             fetchChats();
+            setTimeout(() => {
+                if (chatContainerRef.current) {
+                    chatContainerRef.current.scrollTop = chatContainerRef.current.scrollHeight;
+                }
+            }, 100);
         } catch (error) { console.error(error); }
     };
 
@@ -246,8 +289,6 @@ export default function Community() {
     const renderComment = (comment, post, isReply = false) => {
         const isPostAuthor = comment.user_id == post.user_id;
         const isOwner = userId == comment.user_id;
-        
-        // Cek waktu (5 menit = 300000 ms)
         const isEditable = isOwner && (new Date() - new Date(comment.created_at)) < 300000;
         const isEdited = new Date(comment.updated_at).getTime() > new Date(comment.created_at).getTime() + 1000;
         
@@ -256,7 +297,7 @@ export default function Community() {
                 {comment.is_pinned === 1 && !isReply && <div className="pinned-badge"><Pin size={12}/> Disematkan</div>}
                 
                 <div className="comment-main">
-                    <img src={comment.photo_url ? `http://localhost:5000${comment.photo_url}` : `https://ui-avatars.com/api/?name=${comment.name}`} alt="avatar" className={isReply ? "avatar-xs" : "avatar-sm"} />
+                    <img src={comment.photo_url ? `${API_BASE}${comment.photo_url}` : `https://ui-avatars.com/api/?name=${comment.name}`} alt="avatar" className={isReply ? "avatar-xs" : "avatar-sm"} />
                     <div className="comment-content">
                         {editCommentId === comment.id ? (
                             <div className="edit-comment-area">
@@ -275,7 +316,7 @@ export default function Community() {
                             <div className="comment-bubble">
                                 <div className="comment-header">
                                     <strong>{comment.name}</strong>
-                                    {isPostAuthor && <span className="badge-label pemosting">PEMOSTING</span>}
+                                    {isPostAuthor && <span className="badge-label pemosting">AUTHOR</span>}
                                     {comment.role === 'admin' && <span className="badge-label admin">ADMIN</span>}
                                     {isEdited && <span className="comment-edited">(Diedit)</span>}
                                 </div>
@@ -326,7 +367,7 @@ export default function Community() {
                     )}
                     <motion.img 
                         key={lightbox.index} initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.2 }}
-                        src={`http://localhost:5000${lightbox.images[lightbox.index]}`} alt="Full" className="lightbox-img" onClick={(e) => e.stopPropagation()} 
+                        src={`${API_BASE}${lightbox.images[lightbox.index]}`} alt="Full" className="lightbox-img" onClick={(e) => e.stopPropagation()} 
                     />
                     {lightbox.images.length > 1 && (
                         <button className="lightbox-nav next" onClick={(e) => { e.stopPropagation(); setLightbox({...lightbox, index: (lightbox.index + 1) % lightbox.images.length})}}>
@@ -338,15 +379,19 @@ export default function Community() {
             )}
 
             <div className="community-feed">
-                {/* CREATE POST */}
+                {/* CREATE POST DENGAN REACT QUILL */}
                 <div className="create-post-card">
                     <div className="post-header">
                         <img src={currentUserPhoto} alt="avatar" className="avatar" />
-                        <textarea 
-                            ref={textareaRef}
-                            placeholder={`Apa yang kamu pikirkan hari ini, ${name}? (Mendukung format **bold** atau *italic*)`} 
-                            value={newPost} onChange={(e) => setNewPost(e.target.value)} 
-                        />
+                        <div className="quill-wrapper">
+                            <ReactQuill 
+                                theme="snow" 
+                                value={newPost} 
+                                onChange={setNewPost} 
+                                modules={quillModules}
+                                placeholder={`Apa yang kamu pikirkan hari ini, ${name}?`}
+                            />
+                        </div>
                     </div>
                     {imagePreviews.length > 0 && (
                         <div className={`image-preview-grid count-${Math.min(imagePreviews.length, 4)}`}>
@@ -365,10 +410,6 @@ export default function Community() {
                                 <ImageIcon size={20} /> <span>Upload ({imagePreviews.length}/10)</span>
                                 <input type="file" accept="image/*" multiple onChange={handleImageChange} hidden />
                             </label>
-                            {/* TOOLBAR BOLD */}
-                           <button type="button" className="btn-toolbar" onClick={insertBoldText} title="Bold">
-                               <strong>  <Bold size={18} /></strong>
-                            </button>
                         </div>
                         {role === 'admin' && (
                             <select className="type-select" value={postType} onChange={(e) => setPostType(e.target.value)}>
@@ -388,9 +429,9 @@ export default function Community() {
                         const visibleComments = rootComments.slice(0, currentLimit);
                         const isEdited = new Date(post.updated_at).getTime() !== new Date(post.created_at).getTime();
                         
-                        // TRUNCATE CAPTION (250 KARAKTER)
-                        const isContentLong = post.content.length > 250;
-                        const displayContent = expandedPosts[post.id] ? post.content : post.content.substring(0, 250) + (isContentLong ? '...' : '');
+                        const isPostHTML = isHTML(post.content);
+                        const isContentLong = post.content.length > 300; 
+                        const expanded = expandedPosts[post.id];
 
                         return (
                             <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} key={post.id} className={`post-card ${post.post_type === 'announcement' ? 'is-announcement' : ''}`}>
@@ -402,7 +443,7 @@ export default function Community() {
                                 )}
 
                                 <div className="post-header">
-                                    <img src={post.photo_url ? `http://localhost:5000${post.photo_url}` : `https://ui-avatars.com/api/?name=${post.name}`} alt="avatar" className="avatar" />
+                                    <img src={post.photo_url ? `${API_BASE}${post.photo_url}` : `https://ui-avatars.com/api/?name=${post.name}`} alt="avatar" className="avatar" />
                                     <div className="post-info">
                                         <div className="name-role">
                                             <strong>{post.name}</strong>
@@ -415,7 +456,6 @@ export default function Community() {
                                         </div>
                                     </div>
                                     
-                                    {/* MENU TITIK TIGA */}
                                     <div className="post-menu-container">
                                         {(userId == post.user_id || role === 'admin') && (
                                             <>
@@ -450,16 +490,18 @@ export default function Community() {
                                         </div>
                                     </div>
                                 ) : (
-                                    <div className="post-content markdown-body">
-                                        <ReactMarkdown>
-                                            {displayContent}
-                                        </ReactMarkdown>
+                                    <div className={`post-content markdown-body ${isContentLong && !expanded ? 'clamp-text' : ''}`}>
+                                        {isPostHTML ? (
+                                            <div dangerouslySetInnerHTML={{ __html: post.content }} />
+                                        ) : (
+                                            <ReactMarkdown>{post.content}</ReactMarkdown>
+                                        )}
                                         {isContentLong && (
                                             <button 
                                                 className="btn-see-more" 
                                                 onClick={() => setExpandedPosts({...expandedPosts, [post.id]: !expandedPosts[post.id]})}
                                             >
-                                                {expandedPosts[post.id] ? 'Lihat lebih sedikit' : 'Lihat selengkapnya'}
+                                                {expanded ? 'Lihat lebih sedikit' : 'Lihat selengkapnya'}
                                             </button>
                                         )}
                                     </div>
@@ -469,7 +511,7 @@ export default function Community() {
                                     <div className={`image-preview-grid count-${Math.min(post.images.length, 4)}`}>
                                         {post.images.slice(0, 4).map((img, idx) => (
                                             <div key={idx} className="grid-item" onClick={() => setLightbox({ isOpen: true, images: post.images, index: idx })}>
-                                                <img src={`http://localhost:5000${img}`} alt="post" />
+                                                <img src={`${API_BASE}${img}`} alt="post" />
                                                 {idx === 3 && post.images.length > 4 && <div className="more-overlay">+{post.images.length - 4}</div>}
                                             </div>
                                         ))}
@@ -484,12 +526,18 @@ export default function Community() {
                                     <button className={`btn-action ${post.is_liked ? 'liked' : ''}`} onClick={() => handleLike(post.id)}>
                                         <Heart size={18} fill={post.is_liked ? "currentColor" : "none"} /> Suka
                                     </button>
-                                    <button className="btn-action" onClick={() => scrollToComment(post.id)}>
+                                    <button className="btn-action" onClick={() => {
+                                        if (window.innerWidth <= 900) {
+                                            toggleCommentsMobile(post.id);
+                                        } else {
+                                            scrollToComment(post.id);
+                                        }
+                                    }}>
                                         <MessageCircle size={18} /> Komentar
                                     </button>
                                 </div>
 
-                                <div className="comments-section">
+                                <div className={`comments-section ${openCommentsMobile[post.id] ? 'show-mobile' : ''}`}>
                                     {visibleComments.map(rootComment => {
                                         const replies = getRepliesForRoot(rootComment.id, post.comments);
                                         const currentReplyLimit = replyLimits[rootComment.id] || 2;
@@ -546,28 +594,45 @@ export default function Community() {
                 </div>
             </div>
 
-            {/* KOLOM KANAN: OBROLAN UMUM */}
-            <div className="community-chat">
-                <div className="chat-header"><MessageCircle size={18} /> Obrolan Umum</div>
-                <div className="chat-messages" ref={chatContainerRef}>
-                    {chats.map(chat => {
-                        const isOwn = chat.user_id == userId;
-                        return (
-                            <div key={chat.id} className={`chat-bubble-wrapper ${isOwn ? 'own' : ''}`}>
-                                {!isOwn && <img src={chat.photo_url ? `http://localhost:5000${chat.photo_url}` : `https://ui-avatars.com/api/?name=${chat.name}`} alt="avatar" className="avatar-xs" />}
-                                <div className="chat-bubble">
-                                    {!isOwn && <span className="chat-name">{chat.name} {chat.role === 'admin' && '👑'}</span>}
-                                    <div className="chat-text">{chat.message}</div>
-                                    <span className="chat-time">{getRelativeTime(chat.created_at)}</span>
-                                </div>
+            <button className="chat-fab-btn" onClick={() => setIsChatOpenMobile(true)}>
+                <MessageCircle size={24} />
+            </button>
+
+            <div className={`community-chat-wrapper ${isChatOpenMobile ? 'open' : ''}`}>
+                <div className="community-chat">
+                    <div className="chat-header">
+                        <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                            <MessageCircle size={18} /> Obrolan Umum
+                        </div>
+                        <button className="chat-close-btn" onClick={() => setIsChatOpenMobile(false)}>
+                            <X size={20} />
+                        </button>
+                    </div>
+                    <div className="chat-messages" ref={chatContainerRef} onScroll={handleChatScroll}>
+                        {chatLimit < allChats.length && (
+                            <div style={{ textAlign: 'center', fontSize: '11px', color: 'var(--text-muted)', padding: '10px' }}>
+                                Scroll ke atas untuk memuat pesan sebelumnya...
                             </div>
-                        );
-                    })}
+                        )}
+                        {displayedChats.map(chat => {
+                            const isOwn = chat.user_id == userId;
+                            return (
+                                <div key={chat.id} className={`chat-bubble-wrapper ${isOwn ? 'own' : ''}`}>
+                                    {!isOwn && <img src={chat.photo_url ? `${API_BASE}${chat.photo_url}` : `https://ui-avatars.com/api/?name=${chat.name}`} alt="avatar" className="avatar-xs" />}
+                                    <div className="chat-bubble">
+                                        {!isOwn && <span className="chat-name">{chat.name} {chat.role === 'admin' && '👑'}</span>}
+                                        <div className="chat-text">{chat.message}</div>
+                                        <span className="chat-time">{getRelativeTime(chat.created_at)}</span>
+                                    </div>
+                                </div>
+                            );
+                        })}
+                    </div>
+                    <form onSubmit={sendChat} className="chat-input-area">
+                        <input type="text" placeholder="Ketik pesan..." value={chatMessage} onChange={(e) => setChatMessage(e.target.value)} />
+                        <button type="submit"><Send size={16} /></button>
+                    </form>
                 </div>
-                <form onSubmit={sendChat} className="chat-input-area">
-                    <input type="text" placeholder="Ketik pesan..." value={chatMessage} onChange={(e) => setChatMessage(e.target.value)} />
-                    <button type="submit"><Send size={16} /></button>
-                </form>
             </div>
         </div>
     );

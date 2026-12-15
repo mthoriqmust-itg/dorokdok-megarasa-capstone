@@ -26,6 +26,10 @@ ai-service/uploads/
 frontend/dist/
 frontend/build/
 
+dorokdok-vercel/
+dorokdokmegarasa.zip
+vercel.json
+
 # Logs & OS
 *.log
 .DS_Store
