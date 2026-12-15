@@ -456,3 +456,5 @@ ATURAN KETAT (BACA DENGAN SANGAT TELITI):
         });
     }
 };
+
+// @uthor: ae367b6x1691@student.devacademy.id

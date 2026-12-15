@@ -59,3 +59,5 @@ exports.generateInsights = async (req, res) => {
         res.status(500).json({ message: 'Gagal mengambil data dari AI Engine', error: err.message });
     }
 };
+
+// @uthor: ae367b6x1691@student.devacademy.id
