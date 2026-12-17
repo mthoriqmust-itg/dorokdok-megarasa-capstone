@@ -1,0 +1,475 @@
+=====================================================================
+ LANGKAH-LANGKAH MENJALANKAN PROJEK DOROKDOK MEGARASA
+ (Frontend React + Backend Node.js + Data Science FastAPI + MySQL)
+=====================================================================
+
+GAMBARAN ARSITEKTUR (supaya paham kenapa harus 3 terminal)
+---------------------------------------------------------------------
+  [Browser]  -->  Frontend (React/Vite)   http://localhost:5173
+                        |
+                        v
+                  Backend (Node/Express)   http://localhost:5000
+                    |            |
+                    v            v
+               MySQL (3306)   FastAPI (Python)  http://localhost:8000
+                              (data_science.py: analisis, forecast,
+                               anomali, grafik)
+
+Jadi ada 4 hal yang harus hidup bersamaan:
+  1. MySQL / MariaDB   (database)
+  2. FastAPI Python    (port 8000)  -> mesin Data Science
+  3. Backend Node.js   (port 5000)  -> API utama
+  4. Frontend React    (port 5173)  -> tampilan web
+
+URUTAN MENYALAKAN WAJIB: MySQL -> FastAPI -> Backend -> Frontend.
+
+
+=====================================================================
+ TAHAP 0 - PERSIAPAN SOFTWARE (sekali saja)
+=====================================================================
+Pastikan sudah terpasang:
+
+  a. Node.js versi 20 LTS atau lebih baru (sudah termasuk npm)
+       Cek di terminal :  node -v   dan   npm -v
+       Unduh           :  https://nodejs.org
+
+  b. Python versi 3.10 atau lebih baru
+       Cek di terminal :  python --version
+       (di Mac/Linux bisa jadi :  python3 --version)
+       Unduh           :  https://www.python.org/downloads/
+       PENTING (Windows): saat install, centang "Add Python to PATH".
+
+  c. MySQL atau MariaDB. Cara paling mudah di Windows = XAMPP
+       Unduh           :  https://www.apachefriends.org
+       File SQL projek ini dibuat dari phpMyAdmin + MariaDB 10.4,
+       jadi XAMPP paling cocok.
+
+  d. Teks editor (VS Code) dan (opsional) Git.
+
+  e. API Key Anthropic (untuk fitur Asisten AI / chatbot)
+       Buat di : https://console.anthropic.com  -> menu API Keys
+       Catatan : tanpa API key, semua fitur lain tetap jalan,
+                 hanya halaman AI Assistant yang tidak bisa menjawab.
+
+
+=====================================================================
+ TAHAP 1 - EKSTRAK PROJEK
+=====================================================================
+1. Ekstrak file dorokdok-megarasa-capstone.zip ke folder yang
+   path-nya SINGKAT dan TANPA spasi, contoh:
+       C:\projek\dorokdok-megarasa-capstone
+2. Struktur folder yang harus terlihat:
+
+       dorokdok-megarasa-capstone/
+       |-- backend/            (Node.js + file Python)
+       |-- frontend/           (React + Vite)
+       |-- dorokdok_megarasa.sql
+       |-- README.md
+       `-- langkah-langkah.txt (file ini)
+
+3. Buka folder utama tersebut di VS Code
+   (File > Open Folder). Nanti kita pakai 3 terminal di VS Code
+   (Terminal > New Terminal, lalu tombol "+" untuk menambah).
+
+
+=====================================================================
+ TAHAP 2 - SIAPKAN DATABASE MySQL
+=====================================================================
+CATATAN: file dorokdok_megarasa.sql TIDAK membuat database-nya,
+hanya membuat tabel + isi data. Jadi database HARUS dibuat dulu
+dengan nama persis:  dorokdok_megarasa
+
+--- Cara A: lewat XAMPP + phpMyAdmin (paling mudah) ---
+1. Buka XAMPP Control Panel, klik "Start" pada MySQL
+   (Apache tidak wajib, tapi dibutuhkan untuk membuka phpMyAdmin,
+    jadi Start juga Apache).
+2. Buka browser: http://localhost/phpmyadmin
+3. Klik "New" / "Baru" di panel kiri.
+4. Isi nama database : dorokdok_megarasa
+   Collation        : utf8mb4_general_ci
+   Klik "Create" / "Buat".
+5. Klik database dorokdok_megarasa di panel kiri.
+6. Buka tab "Import" / "Impor".
+7. Klik "Choose File" -> pilih dorokdok_megarasa.sql
+   (ada di folder utama projek).
+8. Scroll ke bawah, klik "Import" / "Kirim".
+9. Berhasil jika muncul pesan hijau dan di panel kiri terlihat
+   tabel-tabel berikut:
+       activity_logs, categories, chat_messages, chat_sessions,
+       comments, comment_likes, general_chats, likes, posts,
+       transactions, users
+10. Cek cepat: klik tabel "users" -> harus ada 9 baris data.
+
+--- Cara B: lewat terminal / command line ---
+   mysql -u root -p -e "CREATE DATABASE dorokdok_megarasa CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;"
+   mysql -u root -p dorokdok_megarasa < dorokdok_megarasa.sql
+   (di XAMPP, mysql.exe ada di C:\xampp\mysql\bin ; jika perintah
+    "mysql" tidak dikenali, jalankan dari folder tersebut)
+
+--- Jika import gagal ---
+   - "Unknown database"           -> database belum dibuat (langkah 4).
+   - "Table already exists"       -> import sudah pernah dilakukan.
+                                     Hapus database lalu buat ulang,
+                                     lalu import lagi.
+   - File terlalu besar/timeout   -> pakai Cara B (terminal).
+
+
+=====================================================================
+ TAHAP 3 - SETUP & JALANKAN FASTAPI (DATA SCIENCE, PORT 8000)
+=====================================================================
+Ini dijalankan di TERMINAL 1.
+
+1. Masuk ke folder backend:
+       cd backend
+
+2. Buat virtual environment (disarankan, supaya library rapi):
+       Windows  :  python -m venv venv
+       Mac/Linux:  python3 -m venv venv
+
+3. Aktifkan virtual environment:
+       Windows (CMD)        :  venv\Scripts\activate
+       Windows (PowerShell) :  venv\Scripts\Activate.ps1
+       Mac/Linux            :  source venv/bin/activate
+
+   Jika di PowerShell muncul error "running scripts is disabled",
+   jalankan sekali:
+       Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
+   lalu aktifkan ulang. (Atau pakai CMD saja.)
+
+   Berhasil jika di awal baris terminal muncul tulisan (venv).
+
+4. Pasang library Python:
+       pip install -r requirements.txt
+
+   Isinya: fastapi, uvicorn, numpy, pandas, matplotlib.
+
+5. Jalankan server FastAPI:
+       python api_ds.py
+
+   Berhasil jika muncul tulisan seperti:
+       INFO: Uvicorn running on http://127.0.0.1:8000
+
+6. Tes di browser:  http://localhost:8000/docs
+   Harus muncul halaman Swagger "Dorokdok Data Science API".
+
+JANGAN tutup terminal ini. Biarkan tetap berjalan.
+
+Catatan penting:
+   - Port 8000 dan alamat "localhost:8000" sudah ditulis langsung
+     (hardcode) di kode backend Node.js, jadi jangan diubah port-nya.
+   - File backend/transactions.csv sudah ada. Saat di dashboard
+     ditekan "Generate Analisis", file ini akan ditimpa otomatis
+     dengan data terbaru dari MySQL.
+
+
+=====================================================================
+ TAHAP 4 - SETUP & JALANKAN BACKEND NODE.JS (PORT 5000)
+=====================================================================
+Ini dijalankan di TERMINAL 2 (buka terminal baru, jangan pakai
+terminal FastAPI).
+
+1. Masuk ke folder backend dari folder utama projek:
+       cd backend
+
+2. Pasang package Node.js:
+       npm install
+
+   Tunggu sampai selesai (bisa 1-3 menit). Akan muncul folder
+   node_modules.
+
+3. Buat file .env  (INI WAJIB, tanpa ini backend tidak bisa
+   konek ke database):
+   Di folder backend sudah ada file contoh bernama  env.example
+   (perhatikan: namanya TANPA titik di depan).
+
+   a. Salin file tersebut menjadi  .env  (pakai titik di depan):
+        Windows (CMD) :  copy env.example .env
+        Mac/Linux     :  cp env.example .env
+      Atau lewat VS Code: klik kanan env.example > Copy, lalu Paste,
+      lalu rename hasilnya menjadi  .env
+
+   b. Buka file .env, lalu sesuaikan isinya:
+
+        PORT=5000
+        DB_HOST=localhost
+        DB_USER=root
+        DB_PASSWORD=
+        DB_NAME=dorokdok_megarasa
+        JWT_SECRET=rahasia_dorokdok_2026
+        ANTHROPIC_API_KEY=isi_dengan_api_key_anda
+        CLAUDE_MODEL=claude-haiku-5-5
+
+   Penjelasan tiap baris:
+     PORT              : biarkan 5000 (frontend mengarah ke sini).
+     DB_HOST           : biarkan localhost.
+     DB_USER           : user MySQL. XAMPP default = root.
+     DB_PASSWORD       : password MySQL Anda.
+                         !! Di env.example isinya "cokaberul123"
+                            (itu password milik pembuat projek).
+                         XAMPP default = KOSONG, jadi tulis:
+                            DB_PASSWORD=
+                         (tanpa spasi dan tanpa tanda kutip).
+                         Kalau MySQL Anda memakai password sendiri,
+                         tulis password itu.
+     DB_NAME           : harus sama persis: dorokdok_megarasa
+     JWT_SECRET        : boleh dibiarkan, boleh diganti bebas.
+     ANTHROPIC_API_KEY : ganti dengan API key asli dari Tahap 0e.
+                         Isi bawaan (sk-ant-usr-********) hanyalah
+                         placeholder dan TIDAK akan berfungsi.
+     CLAUDE_MODEL      : boleh dibiarkan. Alternatif lain yang
+                         disebut di README: claude-sonnet-4-20250514
+                         (lebih teliti, tapi lebih lambat/mahal).
+                         Jika baris ini dihapus, otomatis dipakai
+                         claude-sonnet-4-20250514.
+
+   c. Simpan file (Ctrl + S).
+      Jangan beri tanda kutip pada nilai, dan jangan ada spasi di
+      sekitar tanda "=".
+
+   Catatan: file .env sengaja masuk .gitignore, jadi jangan
+   di-upload ke GitHub supaya API key tidak bocor.
+
+4. Buat folder uploads (INI PENTING, sering terlewat):
+   Folder backend/uploads TIDAK ikut ada di dalam zip, padahal
+   dipakai untuk menyimpan foto profil dan foto postingan Komunitas.
+   Tanpa folder ini, upload foto akan error.
+
+       Windows (CMD) :  mkdir uploads
+       Mac/Linux     :  mkdir -p uploads
+
+   (Folder uploads/charts akan dibuat otomatis oleh Python saat
+    grafik pertama dibuat.)
+
+5. Jalankan backend:
+       npm run dev
+
+   Berhasil jika muncul:
+       Server berjalan di http://localhost:5000
+
+6. Tes di browser:  http://localhost:5000
+   Harus muncul tulisan:  API Dorokdok Mega Rasa Berjalan di v1!
+
+JANGAN tutup terminal ini.
+
+Jika error di terminal backend:
+   - "ECONNREFUSED 127.0.0.1:3306" / "connect ECONNREFUSED"
+        -> MySQL belum menyala. Start MySQL di XAMPP.
+   - "Access denied for user 'root'@'localhost'"
+        -> DB_USER / DB_PASSWORD di .env salah.
+   - "Unknown database 'dorokdok_megarasa'"
+        -> database belum dibuat / DB_NAME salah (ulangi Tahap 2).
+   - "EADDRINUSE :::5000"
+        -> port 5000 dipakai program lain. Tutup program itu
+           atau ubah PORT di .env (lalu ubah juga VITE_API_URL
+           di frontend agar sama).
+   - "Cannot find module ..."
+        -> jalankan ulang  npm install  di folder backend.
+
+
+=====================================================================
+ TAHAP 5 - SETUP & JALANKAN FRONTEND REACT (PORT 5173)
+=====================================================================
+Ini dijalankan di TERMINAL 3 (terminal baru lagi).
+
+1. Masuk ke folder frontend dari folder utama projek:
+       cd frontend
+
+2. Pasang package:
+       npm install
+
+   (Jika muncul error "ERESOLVE unable to resolve dependency tree",
+    jalankan:  npm install --legacy-peer-deps )
+
+3. Buat file .env untuk frontend:
+   Di folder frontend ada file contoh  .env.example
+       Windows (CMD) :  copy .env.example .env
+       Mac/Linux     :  cp .env.example .env
+
+   Isi file .env harus:
+       VITE_API_URL=http://localhost:5000
+
+   Tanpa garis miring di akhir. Alamat ini harus sama dengan port
+   backend di Tahap 4.
+
+   !! Setiap kali file .env frontend diubah, server Vite HARUS
+      dihentikan (Ctrl + C) lalu dijalankan ulang.
+
+4. Jalankan frontend:
+       npm run dev
+
+   Berhasil jika muncul:
+       Local:   http://localhost:5173/
+
+   Catatan: vite.config.js memakai strictPort, artinya jika port
+   5173 sedang dipakai program lain, Vite akan BERHENTI dengan
+   error (bukan pindah ke port lain). Tutup program yang memakai
+   port 5173 lalu coba lagi.
+
+5. Buka browser ke:  http://localhost:5173
+
+
+=====================================================================
+ TAHAP 6 - LOGIN PERTAMA KALI
+=====================================================================
+Daftar akun yang ada di database (data dari file SQL):
+
+   Email                    Peran
+   -----------------------  --------
+   fajar@dorokdok.com       admin
+   ibfajar@google.com       admin
+   budi@dorokdok.com        karyawan
+   siti@dorokdok.com        karyawan
+   adi@dorokdok.com         karyawan
+   thoriq@dorokdok.com      karyawan
+   sri@dorokdok.com         karyawan
+   ananda@dorokdok.com      karyawan
+   syakila@dorokdok.com     karyawan
+
+PASSWORD: di database password tersimpan dalam bentuk hash bcrypt,
+jadi password aslinya tidak bisa dibaca dari file SQL. Pakai
+password yang diberikan oleh pembuat projek.
+
+Jika tidak tahu / lupa password, reset lewat database. Backend
+projek ini menerima password teks biasa maupun hash, jadi cukup:
+
+   1. Buka phpMyAdmin > database dorokdok_megarasa > tab SQL.
+   2. Jalankan perintah:
+
+        UPDATE users SET password = 'admin123' WHERE email = 'fajar@dorokdok.com';
+
+   3. Login dengan:
+        Email    : fajar@dorokdok.com
+        Password : admin123
+
+   (Ganti 'admin123' dengan password yang Anda mau. Untuk akun
+    lain, ubah bagian email-nya. Ini hanya untuk keperluan
+    lokal/demo. Untuk produksi, simpan password dalam bentuk hash.)
+
+Gunakan akun ADMIN untuk mencoba semua fitur, karena sebagian
+halaman dan tombol (misalnya halaman Users dan "Generate Analisis")
+hanya bisa diakses admin.
+
+
+=====================================================================
+ TAHAP 7 - MENGUJI APAKAH SEMUA FITUR BERFUNGSI
+=====================================================================
+Setelah login sebagai admin, cek satu per satu:
+
+ [ ] Dashboard terbuka dan menampilkan angka pemasukan/pengeluaran.
+ [ ] Klik "Generate Analisis" / "Generate Ulang" di Dashboard.
+       -> Backend mengambil data dari MySQL, menulis
+          transactions.csv, lalu memanggil FastAPI.
+       -> Butuh beberapa detik. Terminal FastAPI akan menampilkan
+          request masuk. Setelah selesai, kartu insight muncul
+          (laba bersih, margin, dll).
+       -> Kalau gagal "Gagal mengambil data dari AI Engine":
+          FastAPI (Tahap 3) belum menyala.
+ [ ] Halaman Transaksi: data tampil, bisa tambah/ubah transaksi.
+ [ ] Halaman Users (admin): daftar pengguna tampil.
+ [ ] Halaman Komunitas: postingan tampil, coba upload foto
+       (membuktikan folder uploads dari Tahap 4 sudah benar).
+ [ ] Halaman Profil: coba ganti foto/motto.
+ [ ] Halaman AI Assistant: ketik misalnya
+       "Berapa laba bersih bulan ini?" atau
+       "Tampilkan grafik pemasukan 30 hari terakhir"
+       -> butuh ANTHROPIC_API_KEY asli + FastAPI menyala + internet.
+
+
+=====================================================================
+ CARA MENJALANKAN LAGI DI LAIN HARI (setelah semua sudah terpasang)
+=====================================================================
+Cukup 4 langkah, tanpa install ulang:
+
+ 1. Start MySQL (dan Apache) di XAMPP.
+ 2. Terminal 1:  cd backend
+                 venv\Scripts\activate        (Mac/Linux: source venv/bin/activate)
+                 python api_ds.py
+ 3. Terminal 2:  cd backend
+                 npm run dev
+ 4. Terminal 3:  cd frontend
+                 npm run dev
+ Lalu buka http://localhost:5173
+
+Untuk menghentikan: tekan Ctrl + C di tiap terminal.
+
+
+=====================================================================
+ DAFTAR MASALAH UMUM & SOLUSINYA
+=====================================================================
+ MASALAH                                   SOLUSI
+ ----------------------------------------  ---------------------------
+ Halaman login muncul tapi login gagal /   - Cek backend menyala
+ "Network Error"                             (localhost:5000).
+                                           - Cek frontend/.env berisi
+                                             VITE_API_URL=http://localhost:5000
+                                             lalu restart npm run dev.
+
+ Request ke "undefined/api/v1/..."         - File frontend/.env belum
+                                             dibuat. Ulangi Tahap 5
+                                             langkah 3.
+
+ "Email atau password salah"               - Password tidak cocok.
+                                             Reset lewat SQL (Tahap 6).
+
+ "Gagal mengambil data dari AI Engine"     - FastAPI belum jalan.
+                                             Jalankan python api_ds.py.
+
+ "python tidak dikenali" (Windows)         - Python belum masuk PATH.
+                                             Coba  py api_ds.py  atau
+                                             pasang ulang Python dan
+                                             centang "Add to PATH".
+
+ "ModuleNotFoundError: No module named     - Virtual environment belum
+  'pandas'" (atau fastapi / matplotlib)      aktif atau pip install
+                                             belum dijalankan. Aktifkan
+                                             venv lalu
+                                             pip install -r requirements.txt
+
+ Grafik di chat tidak tampil (gambar       - Pastikan backend Node
+ rusak)                                      (port 5000) menyala, karena
+                                             gambar disajikan dari
+                                             http://localhost:5000/uploads/charts/
+
+ Upload foto gagal / error ENOENT          - Folder backend/uploads
+                                             belum dibuat (Tahap 4
+                                             langkah 4).
+
+ AI Assistant error 401 / "authentication  - ANTHROPIC_API_KEY di .env
+ error"                                      masih placeholder atau
+                                             salah. Isi key asli lalu
+                                             restart backend.
+
+ AI Assistant error "model not found"      - Nama model di CLAUDE_MODEL
+                                             tidak tersedia untuk akun
+                                             Anda. Ganti, misalnya, ke
+                                             claude-sonnet-4-20250514
+                                             lalu restart backend.
+
+ Setelah ubah .env backend, tidak berubah  - Restart backend (Ctrl + C,
+                                             lalu npm run dev). File
+                                             .env hanya dibaca saat
+                                             server start.
+
+ Backend restart sendiri terus saat        - Sudah ditangani
+ Generate Analisis                           nodemon.json (file .csv dan
+                                             .json diabaikan). Pastikan
+                                             tidak mengubah file itu.
+
+
+=====================================================================
+ RINGKASAN SUPER CEPAT (untuk yang sudah paham)
+=====================================================================
+ 1. Buat database dorokdok_megarasa, import dorokdok_megarasa.sql
+ 2. backend:  python -m venv venv ; aktifkan ; pip install -r requirements.txt
+ 3. backend:  npm install ; copy env.example jadi .env (isi DB_PASSWORD
+              dan ANTHROPIC_API_KEY) ; mkdir uploads
+ 4. frontend: npm install ; copy .env.example jadi .env
+ 5. Jalankan 3 terminal:
+        backend  : python api_ds.py       (port 8000)
+        backend  : npm run dev            (port 5000)
+        frontend : npm run dev            (port 5173)
+ 6. Buka http://localhost:5173 dan login sebagai admin.
+
+=====================================================================
+ SELESAI
+=====================================================================
