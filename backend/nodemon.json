@@ -5,3 +5,5 @@
     "node_modules/**"
   ]
 }
+
+//Kode tersebut digunakan untuk menentukan file dan folder yang tidak perlu diproses atau disertakan oleh aplikasi yang membaca konfigurasi tersebut.

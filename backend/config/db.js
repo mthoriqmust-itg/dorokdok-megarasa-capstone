@@ -13,3 +13,5 @@ const pool = mysql.createPool({
 
 const promisePool = pool.promise();
 module.exports = promisePool;
+
+//kode ini bertugas menyediakan koneksi agar backend bisa berkomunikasi dengan database MySQL.

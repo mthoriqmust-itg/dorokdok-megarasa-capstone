@@ -48,3 +48,5 @@ const PORT = process.env.PORT || 5000;
 app.listen(PORT, () => {
     console.log(`Server berjalan di http://localhost:${PORT}`);
 });
+
+//File ini adalah pintu utama backend yang mengatur jalannya server dan menghubungkan seluruh fitur aplikasi agar dapat digunakan oleh frontend.
