@@ -105,3 +105,6 @@ def get_cari(days: int = None, kategori: str = None, channel: str = None, user: 
 if __name__ == "__main__":
     import uvicorn
     uvicorn.run(app, host="127.0.0.1", port=8000)
+    
+    
+    # /// @author: ds367b6x1670@student.devacademy.id
