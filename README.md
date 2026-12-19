@@ -178,7 +178,7 @@ Untuk memastikan asisten AI tetap fokus sebagai konsultan keuangan dan operasion
 ATURAN KETAT (BACA DENGAN SANGAT TELITI):
 1. GUARDRAILS: Tolak halus jika user bertanya di luar topik UMKM/makanan.
 5. DATA: Pakai HANYA angka dari DATA BISNIS atau hasil tool, jangan mengarang.
-
+```
 ---
 
 ## 📈 8. Pertanyaan Bisnis, Temuan, & Rekomendasi (Business Questions & Insights)
