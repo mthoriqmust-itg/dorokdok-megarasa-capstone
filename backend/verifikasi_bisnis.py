@@ -1,13 +1,7 @@
-<<<<<<< HEAD
 # Verifikasi angka Pertanyaan Bisnis README bagian 8 (nomor 1-10).
 import os
 
 import numpy as np
-=======
-# Verifikasi angka Pertanyaan Bisnis README bagian 8 (nomor 1-7).
-
-import os
->>>>>>> ddae59306d668c1cbb898f0992b9399ed541d17c
 import pandas as pd
 
 BASE = os.path.dirname(os.path.abspath(__file__))
@@ -16,7 +10,6 @@ inc = d[d.type == 'pemasukan']
 exp = d[d.type == 'pengeluaran']
 rp = lambda x: f"Rp {int(x):,}".replace(',', '.')
 HARI = ['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu', 'Minggu']
-<<<<<<< HEAD
 ACUAN = pd.Timestamp('2026-12-11')  # sama dengan meta.acuan_tanggal di insights.json
 c01 = lambda x: min(max(x, 0), 1)
 
@@ -43,8 +36,6 @@ def model(y, h):
 
 def prediksi(y, h):
     return model(y, h)[0]
-=======
->>>>>>> ddae59306d668c1cbb898f0992b9399ed541d17c
 
 print("1. Total, laba, margin, laba per bulan")
 total_in, total_ex = inc.amount.sum(), exp.amount.sum()
@@ -144,7 +135,6 @@ print(f"  jeda 14 hari atau lebih: {(j >= 14).sum()} dari {len(j)} jeda ({(j >= 
 pb = g.groupby(g.date.dt.to_period('M')).amount.agg(['count', 'sum']).loc['2026-01':'2026-11']
 print(f"Pesanan per bulan (Jan-Nov, {len(pb)} bulan penuh): rata-rata {pb['count'].mean():.1f} pesanan")
 print(f"  bulan dengan 2 pesanan atau kurang: {(pb['count'] <= 2).sum()} dari {len(pb)} bulan")
-<<<<<<< HEAD
 print(f"  bulan paling sedikit: {pb['count'].idxmin()} ({int(pb['count'].min())} pesanan, {rp(pb.loc[pb['count'].idxmin(), 'sum'])})")
 
 print("\n8. Skor kondisi usaha")
@@ -240,6 +230,3 @@ print(f"Bahan baku / penjualan Jan-Nov (total): {bb_bulan.sum() / jual_bulan.sum
 bb_des = bb[bb.date >= '2026-12-01'].amount.sum()
 jual_des = jual[jual.date >= '2026-12-01'].amount.sum()
 print(f"Desember (parsial, tidak dipakai): bahan baku {rp(bb_des)} / penjualan {rp(jual_des)} = {bb_des / jual_des * 100:.1f}%")
-=======
-print(f"  bulan paling sedikit: {pb['count'].idxmin()} ({int(pb['count'].min())} pesanan, {rp(pb.loc[pb['count'].idxmin(), 'sum'])})")
->>>>>>> ddae59306d668c1cbb898f0992b9399ed541d17c
